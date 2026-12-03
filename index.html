@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c74">
+<title>Rechtschreib-Werkstatt | Vertretungsstunden</title>
+<style>
+:root{--navy:#183c74;--blue:#2875b9;--sky:#dceeff;--green:#73b96b;--green-light:#e4f4dd;--yellow:#ffd85c;--paper:#fffdf4;--ink:#17345e;--muted:#547094;--line:#cfe3f2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:#dceaf2}
+body{min-height:100vh;display:flex;flex-direction:column}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);background:var(--navy);color:white;box-shadow:0 3px 12px #16365c30;z-index:2}
+.brand{font-weight:800;letter-spacing:.03em;font-size:clamp(15px,1.8vw,20px)}
+.brand span{color:var(--yellow)}
+.header-note{font-size:14px;opacity:.86}
+main{flex:1;display:grid;place-items:center;padding:clamp(14px,3vw,34px)}
+.slide{display:none;position:relative;width:min(1440px,100%);min-height:min(760px,calc(100vh - 142px));overflow:hidden;padding:clamp(28px,5vw,76px);border:4px solid white;border-radius:28px;background:
+ repeating-linear-gradient(to bottom,transparent 0,transparent 43px,var(--line) 44px,var(--line) 45px),
+ linear-gradient(var(--paper),var(--paper));box-shadow:0 18px 48px #16365c24}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:appear .24s ease-out}
+@keyframes appear{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.slide:before{content:"";position:absolute;left:clamp(16px,3vw,42px);top:0;bottom:0;border-left:2px solid #f5aaa2;opacity:.8}
+.content{position:relative;z-index:1;margin-left:clamp(12px,2vw,28px);max-width:1160px;width:100%;margin-right:auto;margin-left:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--green-light);color:#286b3d;font-weight:800;font-size:clamp(13px,1.4vw,17px);letter-spacing:.04em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,7vw,92px);line-height:1.02;letter-spacing:-.04em;color:var(--navy);margin:24px 0}
+h2{font-size:clamp(32px,5vw,62px);line-height:1.08;color:var(--navy);letter-spacing:-.03em;margin:20px 0 28px}
+h3{font-size:clamp(22px,2.4vw,32px);color:var(--navy);margin-bottom:10px}
+p,li{font-size:clamp(20px,2.3vw,30px);line-height:1.45}
+.lead{font-size:clamp(23px,3vw,38px);max-width:900px;color:#365b83}
+.big-sentence{padding:clamp(20px,3vw,38px);background:white;border:3px dashed var(--blue);border-radius:24px;font-size:clamp(27px,4vw,52px);font-weight:800;line-height:1.25;color:var(--navy);box-shadow:7px 7px 0 var(--yellow);margin:20px 0}
+.callout{background:white;border-radius:20px;padding:clamp(18px,2.6vw,32px);border-left:10px solid var(--green);box-shadow:0 5px 16px #16365c12}
+.callout.yellow{border-color:var(--yellow)}
+.callout.blue{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.card{background:#fff;border:2px solid #d5e5f1;border-radius:20px;padding:20px 24px;box-shadow:0 4px 12px #183c7410}
+.card.green{background:var(--green-light);border-color:#b9dcb0}
+.card.yellow{background:#fff5cb;border-color:#f5dc82}
+.card.blue{background:var(--sky);border-color:#bddcf5}
+.card p,.card li{font-size:clamp(18px,2vw,26px);margin-bottom:0}
+.rule{display:flex;gap:16px;align-items:flex-start;margin:14px 0;font-size:clamp(21px,2.5vw,32px);line-height:1.4}
+.number{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-weight:900;color:var(--navy)}
+.tasklist{counter-reset:item;list-style:none;padding:0;margin:0}
+.tasklist li{counter-increment:item;display:flex;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed #b6cee0}
+.tasklist li:before{content:counter(item);flex:0 0 38px;height:38px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:20px}
+.options{font-size:.82em;color:var(--muted);display:block;margin-top:3px}
+.answer{color:#24643d;font-weight:900}
+.tag{display:inline-block;background:var(--yellow);color:var(--navy);padding:4px 12px;border-radius:10px;font-weight:900}
+.center{text-align:center}
+.sticker{position:absolute;right:5%;top:7%;font-size:clamp(44px,7vw,88px);transform:rotate(8deg)}
+footer{height:70px;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 18px}
+button{border:0;border-radius:14px;background:var(--navy);color:white;font:700 16px "Trebuchet MS",Arial,sans-serif;padding:13px 20px;cursor:pointer;box-shadow:0 3px 0 #0e2853;transition:transform .12s,background .12s}
+button:hover{background:#24589b;transform:translateY(-1px)}
+button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+button.secondary{background:white;color:var(--navy);border:2px solid #bbd2e5;box-shadow:0 3px 0 #b5cce0}
+.counter{min-width:72px;text-align:center;font-weight:800;color:var(--navy)}
+.progress{position:fixed;left:0;bottom:0;height:5px;width:0;background:var(--yellow);z-index:5;transition:width .2s}
+.fullscreen{position:fixed;right:14px;bottom:14px;font-size:13px;padding:10px 13px;z-index:6}
+.hint{font-size:clamp(15px,1.7vw,20px);color:var(--muted);margin-top:14px}
+@media(max-width:700px){header{height:54px}.header-note{display:none}.slide{min-height:calc(100vh - 126px);padding:28px 22px 28px 32px;border-radius:18px}.grid{grid-template-columns:1fr;gap:10px}.card{padding:14px 18px}.slide:before{left:16px}footer{height:62px}button{padding:11px 15px}.sticker{right:7%;top:5%}}
+@media print{body{display:block;background:white}header,footer,.fullscreen,.progress{display:none!important}main{display:block;padding:0}.slide{display:flex!important;min-height:0;width:100%;height:100vh;border:0;border-radius:0;box-shadow:none;page-break-after:always}}
+</style>
+</head>
+<body>
+<header><div class="brand">VERTRETUNGS<span>STUNDEN</span></div><div class="header-note">Deutsch · Klasse 5</div></header>
+<main id="deck">
+<section class="slide active">
+ <div class="content center">
+  <span class="eyebrow">Deutsch · Klasse 5</span>
+  <h1>Rechtschreib-<br>Werkstatt</h1>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Groß oder klein? Zusammen oder getrennt?<br>Heute trainieren wir unsere Rechtschreib-Spürnasen.</p>
+  <div class="callout yellow" style="display:inline-block;margin-top:14px"><p><strong>Hefter auf, Stift bereit – los geht’s!</strong></p></div>
+ </div><div class="sticker" aria-hidden="true">✏️</div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Warm-up · Knack den Satz</span>
+  <h2>Hier fehlen die Großbuchstaben – und vielleicht ein Trick.</h2>
+  <div class="big-sentence">zum lachen müssen wir heute früh aufstehen</div>
+  <div class="callout"><p><strong>Schreibe den Satz richtig in deinen Hefter.</strong><br>Markiere die Wörter, bei denen du eine Rechtschreibentscheidung triffst.</p></div>
+  <p class="hint">Tipp: Lies den Satz einmal langsam vor.</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Warm-up · Auflösung</span>
+  <h2>So sieht der Satz richtig aus:</h2>
+  <div class="big-sentence">Zum Lachen müssen wir heute früh aufstehen.</div>
+  <div class="grid">
+   <div class="card yellow"><h3>Großschreibung</h3><p><strong>Zum Lachen</strong>: „Lachen“ wird hier wie ein Nomen gebraucht.</p></div>
+   <div class="card green"><h3>Zusammenschreibung</h3><p><strong>aufstehen</strong>: In der Grundform schreibt man das Verb zusammen.</p></div>
+  </div>
+  <p class="lead">Heute übst du beide Rechtschreibspuren.</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Kurz erinnert · Groß und klein</span>
+  <h2>Die Nomen-Spur</h2>
+  <div class="rule"><span class="number">1</span><span>Nomen schreibt man <strong>groß</strong>: <em>der Hund, das Papier</em>.</span></div>
+  <div class="rule"><span class="number">2</span><span>Wörter, die wie Nomen gebraucht werden, schreibt man auch <strong>groß</strong>: <em>das Spielen, zum Lesen</em>.</span></div>
+  <div class="callout blue"><p><strong>Prüffrage:</strong> Wird das Wort wie ein Nomen gebraucht? Helfen können Wörter wie <em>der, die, das, ein, eine, zum</em>.</p></div>
+  <p class="hint">Achtung: Im Satz „der kleine Hund“ bleibt <em>kleine</em> klein. Groß ist das Nomen <em>Hund</em>.</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Übungsrunde 1 · Allein im Hefter</span>
+  <h2>Setze die passende Form ein.</h2>
+  <ol class="tasklist">
+   <li>Der ___ Hund bellt.<span class="options">(kleine / Kleine)</span></li>
+   <li>Ich mag das ___ im Schnee.<span class="options">(spielen)</span></li>
+   <li>___ braucht man nicht viel.<span class="options">(zum lachen)</span></li>
+   <li>Wir wollen am Nachmittag ___.<span class="options">(spazieren gehen / spazierengehen)</span></li>
+   <li>Wir müssen unser Zimmer ___.<span class="options">(aufräumen / auf räumen)</span></li>
+   <li>Nach dem Frühstück ___ die Kinder ihre Spielsachen ___.<span class="options">(räumen / räumen)</span></li>
+  </ol>
+  <p class="hint">Schreibe die vollständigen Sätze auf. Danach vergleichst du mit deiner Partnerin oder deinem Partner.</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Übungsrunde 1 · Kontrolle</span>
+  <h2>Vergleicht und begründet.</h2>
+  <ol class="tasklist">
+   <li>Der <span class="answer">kleine</span> Hund bellt.</li>
+   <li>Ich mag das <span class="answer">Spielen</span> im Schnee.</li>
+   <li><span class="answer">Zum Lachen</span> braucht man nicht viel.</li>
+   <li>Wir wollen am Nachmittag <span class="answer">spazieren gehen</span>.</li>
+   <li>Wir müssen unser Zimmer <span class="answer">aufräumen</span>.</li>
+   <li>Nach dem Frühstück <span class="answer">räumen</span> die Kinder ihre Spielsachen <span class="answer">auf</span>.</li>
+  </ol>
+  <div class="callout green"><p>Wähle zwei Sätze aus und erkläre, welche Strategie dir geholfen hat.</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Kurz erinnert · Getrennt und zusammen</span>
+  <h2>Die Verb-Spur</h2>
+  <div class="grid">
+   <div class="card yellow"><h3>Grundform: zusammen</h3><p>Wir können früh <strong>aufstehen</strong>.</p></div>
+   <div class="card blue"><h3>Im Satz getrennt</h3><p>Wir <strong>stehen</strong> früh <strong>auf</strong>.</p></div>
+  </div>
+  <div class="callout"><p>Zwei eigenständige Verben bleiben getrennt: <strong>schwimmen gehen</strong>, <strong>spazieren gehen</strong>.</p></div>
+  <p class="hint">Lies die Sätze laut: Wo steht das Wort „auf“?</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Rechtschreibduell · Zu zweit</span>
+  <h2>Jede richtige Schreibweise bringt einen Punkt.</h2>
+  <p class="lead">Schreibt die Sätze korrekt in euren Hefter. Vergleicht anschließend und erklärt eure Entscheidung.</p>
+  <ol class="tasklist">
+   <li>im dunkeln hört der hund ein leises geräusch</li>
+   <li>zum lesen braucht mia eine lampe</li>
+   <li>wir wollen am wochenende schwimmen gehen</li>
+   <li>die kinder können heute länger ausschlafen</li>
+   <li>am sonntag schlafen wir lange aus</li>
+   <li>nach dem essen gehen wir spazieren</li>
+  </ol>
+  <p class="hint"><span class="tag">Bonuspunkt</span> Erklärt bei einem Satz, warum ein Wort groß, klein, getrennt oder zusammen geschrieben wird.</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Rechtschreibduell · Lösungen</span>
+  <h2>Wie viele Punkte habt ihr?</h2>
+  <ol class="tasklist">
+   <li><span class="answer">Im Dunkeln</span> hört der <span class="answer">Hund</span> ein leises <span class="answer">Geräusch</span>.</li>
+   <li><span class="answer">Zum Lesen</span> braucht Mia eine <span class="answer">Lampe</span>.</li>
+   <li>Wir wollen am <span class="answer">Wochenende</span> <span class="answer">schwimmen gehen</span>.</li>
+   <li>Die <span class="answer">Kinder</span> können heute länger <span class="answer">ausschlafen</span>.</li>
+   <li>Am <span class="answer">Sonntag</span> <span class="answer">schlafen</span> wir lange <span class="answer">aus</span>.</li>
+   <li>Nach dem <span class="answer">Essen</span> gehen wir <span class="answer">spazieren</span>.</li>
+  </ol>
+ </div>
+</section>
+<section class="slide">
+ <div class="content">
+  <span class="eyebrow">Abschluss · Dein Mini-Check</span>
+  <h2>Jetzt noch einmal allein.</h2>
+  <div class="big-sentence">zum spielen gehen wir heute nach draußen. morgen können wir länger ausschlafen.</div>
+  <div class="callout yellow"><p>Schreibe beide Sätze richtig in deinen Hefter. Unterstreiche anschließend die Wörter, bei denen du eine Regel angewendet hast.</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="content center">
+  <span class="eyebrow">Abschluss · Auflösung</span>
+  <h2>Geschafft, Rechtschreib-Profis!</h2>
+  <div class="big-sentence">Zum Spielen gehen wir heute nach draußen.<br>Morgen können wir länger ausschlafen.</div>
+  <div class="grid">
+   <div class="card green"><h3>Zum Spielen</h3><p>„Spielen“ wird wie ein Nomen gebraucht und deshalb großgeschrieben.</p></div>
+   <div class="card yellow"><h3>ausschlafen</h3><p>In der Grundform wird das Verb zusammengeschrieben.</p></div>
+  </div>
+  <p class="lead">Welche Prüffrage willst du dir merken?</p>
+  <div class="callout blue" style="display:inline-block"><p><strong>Stark gearbeitet – Applaus für eure Spürnasen! 👏</strong></p></div>
+ </div>
+</section>
+</main>
+<footer>
+ <button class="secondary" id="prev" aria-label="Vorherige Folie">← Zurück</button>
+ <div class="counter" id="counter" aria-live="polite">1 / 11</div>
+ <button id="next" aria-label="Nächste Folie">Weiter →</button>
+</footer>
+<button class="fullscreen" id="full">⛶ Vollbild</button>
+<div class="progress" id="progress"></div>
+<script>
+(function(){
+ const slides=Array.from(document.querySelectorAll('.slide'));
+ let index=0;
+ const counter=document.getElementById('counter');
+ const progress=document.getElementById('progress');
+ const prev=document.getElementById('prev');
+ const next=document.getElementById('next');
+ function show(n){
+  index=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+  counter.textContent=(index+1)+' / '+slides.length;
+  progress.style.width=((index+1)/slides.length*100)+'%';
+  prev.disabled=index===0; next.disabled=index===slides.length-1;
+  prev.style.opacity=index===0?'.45':'1'; next.style.opacity=index===slides.length-1?'.45':'1';
+ }
+ prev.addEventListener('click',()=>show(index-1));
+ next.addEventListener('click',()=>show(index+1));
+ document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(index+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1)}
+  if(e.key==='Home')show(0);
+  if(e.key==='End')show(slides.length-1);
+ });
+ document.getElementById('full').addEventListener('click',async()=>{
+  try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}catch(e){}
+ });
+ show(0);
+})();
+</script>
+</body>
+</html>
