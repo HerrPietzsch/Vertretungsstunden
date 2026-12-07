@@ -58,6 +58,29 @@ button.secondary{background:white;color:var(--navy);border:2px solid #bbd2e5;box
 .progress{position:fixed;left:0;bottom:0;height:5px;width:0;background:var(--yellow);z-index:5;transition:width .2s}
 .fullscreen{position:fixed;right:14px;bottom:14px;font-size:13px;padding:10px 13px;z-index:6}
 .hint{font-size:clamp(15px,1.7vw,20px);color:var(--muted);margin-top:14px}
+
+.tool-toolbar{position:fixed;z-index:20;left:50%;bottom:82px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100vw - 24px);padding:8px;border:1px solid #ffffff50;border-radius:16px;background:rgba(24,60,116,.97);box-shadow:0 10px 24px #102f5740}
+.tool-toolbar button{min-width:100px;padding:10px 12px;border:1px solid #ffd85c;background:#183c74;color:#fff;border-radius:10px;box-shadow:none;font-size:14px}
+.tool-toolbar button:hover,.tool-toolbar button[aria-expanded=true]{background:#ffd85c;color:#17345e}
+.lesson-tools{position:fixed;z-index:19;left:50%;bottom:148px;transform:translateX(-50%);width:min(980px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:22px;border:3px solid #ffd85c;border-radius:20px;background:#fffdf4;color:#17345e;box-shadow:0 16px 42px #102f5750}
+.lesson-tools[hidden]{display:none}
+.lesson-tools-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ffd85c;font-size:24px}
+.lesson-tools-head button{padding:5px 12px;background:#183c74;color:#fff}
+.lesson-tools section label{display:block;font-weight:800;margin:8px 0}
+.lesson-tools textarea{display:block;width:100%;padding:12px;border:2px solid #cfe3f2;border-radius:10px;background:#fff;color:#17345e;font:500 17px/1.5 "Trebuchet MS",Arial,sans-serif;resize:vertical}
+.lesson-tools input{padding:9px;border:2px solid #cfe3f2;border-radius:8px;font:700 17px "Trebuchet MS",Arial,sans-serif;color:#17345e}
+.big-clock,.big-timer{margin:12px 0;text-align:center;font-size:clamp(42px,8vw,88px);font-weight:900;color:#183c74;font-variant-numeric:tabular-nums}
+.tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.groups-actions label{margin-right:auto}
+.wheel-stage{position:relative;width:min(600px,76vw);margin:18px auto}
+.wheel-stage canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:8px solid #fff;border-radius:50%;box-shadow:0 10px 24px #183c7430}
+.wheel-pointer{position:absolute;z-index:2;top:-8px;left:50%;transform:translateX(-50%);font-size:clamp(30px,5vw,56px);line-height:1;color:#183c74;text-shadow:0 2px #ffd85c}
+.group-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
+.group-results article{padding:12px;border:2px solid #b9dcb0;border-top:6px solid #73b96b;border-radius:12px;background:#e4f4dd;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.group-results article:nth-child(even){border-color:#f5dc82;background:#fff5cb}
+.group-results h3{margin:0 0 8px;color:#183c74;font-size:19px}
+[data-group-status],[data-note-status]{min-height:1.4em;font-weight:700;color:#286b3d}
+@media(max-width:700px){.tool-toolbar{bottom:68px}.tool-toolbar button{min-width:auto;padding:9px 10px;font-size:12px}.lesson-tools{bottom:128px;padding:16px}.wheel-stage{width:min(600px,76vw)}.groups-actions{align-items:flex-start}}
 @media(max-width:700px){header{height:54px}.header-note{display:none}.slide{min-height:calc(100vh - 126px);padding:28px 22px 28px 32px;border-radius:18px}.grid{grid-template-columns:1fr;gap:10px}.card{padding:14px 18px}.slide:before{left:16px}footer{height:62px}button{padding:11px 15px}.sticker{right:7%;top:5%}}
 @media print{body{display:block;background:white}header,footer,.fullscreen,.progress{display:none!important}main{display:block;padding:0}.slide{display:flex!important;min-height:0;width:100%;height:100vh;border:0;border-radius:0;box-shadow:none;page-break-after:always}}
 </style>
@@ -202,6 +225,17 @@ button.secondary{background:white;color:var(--navy);border:2px solid #bbd2e5;box
  <button class="secondary" id="prev" aria-label="Vorherige Folie">← Zurück</button>
  <div class="counter" id="counter" aria-live="polite">1 / 11</div>
  <button id="next" aria-label="Nächste Folie">Weiter →</button>
+<nav class="tool-toolbar" id="lessonToolsNav" aria-label="Unterrichtswerkzeuge">
+ <button type="button" data-tool-open="clock"><span aria-hidden="true">◷</span> Uhr</button><button type="button" data-tool-open="timer"><span aria-hidden="true">⏱</span> Timer</button><button type="button" data-tool-open="notes"><span aria-hidden="true">✎</span> Notizen</button><button type="button" data-tool-open="wheel"><span aria-hidden="true">◉</span> Glücksrad</button><button type="button" data-tool-open="groups"><span aria-hidden="true">▦</span> Gruppen</button>
+</nav>
+<aside class="lesson-tools" id="lessonTools" data-active-tool="" hidden aria-label="Unterrichtswerkzeuge">
+ <header class="lesson-tools-head"><strong data-tool-title>Werkzeuge</strong><button type="button" data-tool-close aria-label="Werkzeug schließen">×</button></header>
+ <section data-tool-view="clock" hidden><div class="big-clock" data-live-clock>--:--:--</div><p>Aktuelle Uhrzeit</p></section>
+ <section data-tool-view="timer" hidden><label for="timerMinutes">Dauer in Minuten</label><input id="timerMinutes" type="number" min="1" max="120" value="5"><div class="big-timer" data-timer-display>05:00</div><div class="tool-actions"><button type="button" data-timer-start>Start</button><button type="button" data-timer-pause>Pause</button><button type="button" data-timer-reset>Zurücksetzen</button></div></section>
+ <section data-tool-view="notes" hidden><p data-note-title>Notizen zur aktuellen Folie</p><label for="slideNotes">Gedanken, Fragen und Merksätze</label><textarea id="slideNotes" data-slide-notes rows="7" placeholder="Notizen zu dieser Folie …"></textarea><div class="tool-actions"><button type="button" data-clear-notes>Notizen löschen</button></div><p data-note-status aria-live="polite">Wird in diesem Browser gespeichert.</p></section>
+ <section data-tool-view="wheel" hidden><label for="wheelNames">Namenliste · ein Name pro Zeile</label><textarea id="wheelNames" data-wheel-names rows="4" placeholder="Namen hier eintragen"></textarea><div class="wheel-stage"><canvas data-wheel-canvas width="600" height="600" aria-label="Glücksrad"></canvas><span class="wheel-pointer" aria-hidden="true">▼</span></div><div class="tool-actions"><button type="button" data-wheel-spin>Glücksrad drehen</button></div><output data-wheel-result aria-live="polite"></output></section>
+ <section data-tool-view="groups" hidden><label for="groupNames">Namenliste · ein Name pro Zeile</label><textarea id="groupNames" data-group-names rows="5" placeholder="Namen hier eintragen"></textarea><div class="tool-actions groups-actions"><label for="groupCount">Anzahl der Gruppen</label><input id="groupCount" data-group-count type="number" min="2" max="20" value="4"><button type="button" data-save-group-names>Namen speichern</button><button type="button" data-groups-generate>Gruppen bilden</button></div><p data-group-status aria-live="polite"></p><div class="group-results" data-group-results aria-live="polite"></div></section>
+</aside>
 </footer>
 <button class="fullscreen" id="full">⛶ Vollbild</button>
 <div class="progress" id="progress"></div>
@@ -224,6 +258,8 @@ button.secondary{background:white;color:var(--navy);border:2px solid #bbd2e5;box
  prev.addEventListener('click',()=>show(index-1));
  next.addEventListener('click',()=>show(index+1));
  document.addEventListener('keydown',e=>{
+  if(!toolPanel.hidden&&e.key==='Escape'){toolPanel.hidden=true;toolButtons.forEach(button=>button.setAttribute('aria-expanded','false'));return}
+  if(e.target.matches('input,textarea,button')) return;
   if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(index+1)}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1)}
   if(e.key==='Home')show(0);
@@ -232,6 +268,67 @@ button.secondary{background:white;color:var(--navy);border:2px solid #bbd2e5;box
  document.getElementById('full').addEventListener('click',async()=>{
   try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}catch(e){}
  });
+ const toolPanel=document.getElementById('lessonTools');
+ const toolButtons=[...document.querySelectorAll('[data-tool-open]')];
+ const toolViews=[...toolPanel.querySelectorAll('[data-tool-view]')];
+ const toolNames={clock:'Uhr',timer:'Timer',notes:'Notizen',wheel:'Glücksrad',groups:'Gruppengenerator'};
+ const openTool=name=>{
+  const alreadyOpen=!toolPanel.hidden&&toolPanel.dataset.activeTool===name;
+  toolPanel.hidden=alreadyOpen;
+  toolButtons.forEach(button=>button.setAttribute('aria-expanded',String(!alreadyOpen&&button.dataset.toolOpen===name)));
+  if(alreadyOpen)return;
+  toolPanel.dataset.activeTool=name;
+  toolPanel.querySelector('[data-tool-title]').textContent=toolNames[name];
+  toolViews.forEach(view=>view.hidden=view.dataset.toolView!==name);
+  if(name==='notes'){
+   const activeSlide=slides[index], title=activeSlide.querySelector('h1,h2,h3')?.textContent.trim()||('Folie '+(index+1));
+   const key='vertretung-notiz:'+location.pathname+':'+index, area=toolPanel.querySelector('[data-slide-notes]');
+   toolPanel.querySelector('[data-note-title]').textContent='Notizen · '+title;
+   try{area.value=localStorage.getItem(key)||''}catch(e){area.value=''}
+   area.dataset.key=key;
+  }
+  if(name==='wheel'){groupField.value=wheelField.value;drawWheel()}
+  if(name==='groups'){groupField.value=wheelField.value;groupResults.replaceChildren()}
+ };
+ toolButtons.forEach(button=>button.addEventListener('click',()=>openTool(button.dataset.toolOpen)));
+ toolPanel.querySelector('[data-tool-close]').addEventListener('click',()=>{toolPanel.hidden=true;toolButtons.forEach(button=>button.setAttribute('aria-expanded','false'))});
+ const clock=toolPanel.querySelector('[data-live-clock]');
+ const tickClock=()=>clock.textContent=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());
+ tickClock();window.setInterval(tickClock,1000);
+ let remaining=300,timerInterval=null;
+ const timerDisplay=toolPanel.querySelector('[data-timer-display]');
+ const paintTimer=()=>{timerDisplay.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');timerDisplay.classList.toggle('is-finished',remaining===0)};
+ const resetTimer=()=>{clearInterval(timerInterval);timerInterval=null;remaining=Math.max(1,Math.min(120,Number(toolPanel.querySelector('#timerMinutes').value)||5))*60;paintTimer()};
+ toolPanel.querySelector('#timerMinutes').addEventListener('change',resetTimer);
+ toolPanel.querySelector('[data-timer-start]').addEventListener('click',()=>{if(timerInterval||remaining<=0)return;timerInterval=setInterval(()=>{remaining=Math.max(0,remaining-1);paintTimer();if(!remaining){clearInterval(timerInterval);timerInterval=null;playTone('finish')}},1000)});
+ toolPanel.querySelector('[data-timer-pause]').addEventListener('click',()=>{clearInterval(timerInterval);timerInterval=null});
+ toolPanel.querySelector('[data-timer-reset]').addEventListener('click',resetTimer);
+ const wheelField=toolPanel.querySelector('[data-wheel-names]'),groupField=toolPanel.querySelector('[data-group-names]'),groupCount=toolPanel.querySelector('[data-group-count]');
+ const groupResults=toolPanel.querySelector('[data-group-results]'),groupStatus=toolPanel.querySelector('[data-group-status]');
+ const keyNames='vertretung-gruppen:'+location.pathname;
+ try{wheelField.value=localStorage.getItem('vertretung-rad:'+location.pathname)||''}catch(e){}
+ const wheelNames=()=>wheelField.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const wheel=toolPanel.querySelector('[data-wheel-canvas]'),ctx=wheel.getContext('2d');
+ let angle=0,busy=false;
+ const palette=['#ffd85c','#2875b9','#73b96b','#f0b957','#7c62a3','#e66b6b','#55a8a2','#183c74'];
+ const drawWheel=()=>{
+  const names=wheelNames();ctx.clearRect(0,0,600,600);
+  if(!names.length){ctx.beginPath();ctx.arc(300,300,288,0,Math.PI*2);ctx.fillStyle='#eef4f7';ctx.fill();ctx.fillStyle='#183c74';ctx.font='800 24px Trebuchet MS';ctx.textAlign='center';ctx.fillText('Namen eintragen',300,310);return}
+  const arc=Math.PI*2/names.length;
+  names.forEach((name,i)=>{const start=-Math.PI/2+i*arc;ctx.beginPath();ctx.moveTo(300,300);ctx.arc(300,300,288,start,start+arc);ctx.closePath();ctx.fillStyle=palette[i%palette.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.save();ctx.translate(300,300);ctx.rotate(start+arc/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle=palette[i%palette.length]==='#183c74'?'#fff':'#17345e';ctx.font='800 '+Math.max(18,Math.min(30,300/names.length))+'px Trebuchet MS';ctx.fillText(name.slice(0,20),260,0);ctx.restore()});
+  ctx.beginPath();ctx.arc(300,300,38,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#183c74';ctx.lineWidth=5;ctx.stroke();
+ };
+ wheelField.addEventListener('input',()=>{groupField.value=wheelField.value;try{localStorage.setItem('vertretung-rad:'+location.pathname,wheelField.value)}catch(e){}drawWheel()});
+ groupField.addEventListener('input',()=>{wheelField.value=groupField.value;try{localStorage.setItem('vertretung-rad:'+location.pathname,wheelField.value)}catch(e){}});
+ drawWheel();
+ const audioCtx=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;window._lessonAudio??=new C();if(window._lessonAudio.state==='suspended')window._lessonAudio.resume().catch(()=>{});return window._lessonAudio};
+ const playTone=kind=>{const audio=audioCtx();if(!audio)return;const notes=kind==='spin'?[660,880,990]:kind==='winner'?[523,659,784,1047]:[784,659];notes.forEach((hz,i)=>{const osc=audio.createOscillator(),gain=audio.createGain();osc.type='square';osc.frequency.value=hz;gain.gain.setValueAtTime(.055,audio.currentTime+i*.09);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+i*.09+.12);osc.connect(gain);gain.connect(audio.destination);osc.start(audio.currentTime+i*.09);osc.stop(audio.currentTime+i*.09+.13)})};
+ toolPanel.querySelector('[data-wheel-spin]').addEventListener('click',()=>{const names=wheelNames();if(busy||!names.length){if(!names.length)toolPanel.querySelector('[data-wheel-result]').textContent='Trage zuerst Namen ein.';return}busy=true;playTone('spin');const picked=Math.floor(Math.random()*names.length),arc=Math.PI*2/names.length;const target=((-(picked+.5)*arc)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);angle+=Math.PI*2*6+((target-angle%(Math.PI*2)+Math.PI*2)%(Math.PI*2));wheel.style.transition='transform 4.2s cubic-bezier(.12,.72,.15,1)';wheel.style.transform='rotate('+angle+'rad)';setTimeout(()=>{toolPanel.querySelector('[data-wheel-result]').textContent='Ausgewählt: '+names[picked];busy=false;playTone('winner')},4300)});
+ toolPanel.querySelector('[data-save-group-names]').addEventListener('click',()=>{try{localStorage.setItem(keyNames,groupField.value);groupStatus.textContent='Namenliste gespeichert.'}catch(e){groupStatus.textContent='Speichern nicht verfügbar.'}});
+ toolPanel.querySelector('[data-groups-generate]').addEventListener('click',()=>{if(!groupCount.reportValidity())return;const names=groupField.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(names.length<2){groupStatus.textContent='Trage mindestens zwei Namen ein.';return}try{localStorage.setItem(keyNames,groupField.value)}catch(e){}const count=Math.min(groupCount.valueAsNumber,names.length);groupCount.value=count;for(let i=names.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}const cards=Array.from({length:count},(_,i)=>{const article=document.createElement('article'),h=document.createElement('h3');h.textContent='Gruppe '+(i+1);article.append(h);return article});names.forEach((name,i)=>{const member=document.createElement('div');member.textContent=name;cards[i%count].append(member)});groupResults.replaceChildren(...cards);groupStatus.textContent=names.length+' Personen wurden auf '+count+' Gruppen verteilt.'});
+ const noteArea=toolPanel.querySelector('[data-slide-notes]');
+ noteArea.addEventListener('input',()=>{try{localStorage.setItem(noteArea.dataset.key,noteArea.value);toolPanel.querySelector('[data-note-status]').textContent='Notizen gespeichert.'}catch(e){toolPanel.querySelector('[data-note-status]').textContent='Speichern nicht verfügbar.'}});
+ toolPanel.querySelector('[data-clear-notes]').addEventListener('click',()=>{noteArea.value='';try{localStorage.removeItem(noteArea.dataset.key);toolPanel.querySelector('[data-note-status]').textContent='Notizen gelöscht.'}catch(e){}});
  show(0);
 })();
 </script>
