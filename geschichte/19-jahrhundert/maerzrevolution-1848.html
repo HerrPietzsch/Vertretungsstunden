@@ -49,6 +49,11 @@ h3{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:800}
 .cover-frame img{display:block;width:100%;height:clamp(180px,30vh,300px);object-fit:contain;background:#e8e8e2}
 .cover-frame figcaption{padding-top:10px;font-size:.72rem;font-weight:700;line-height:1.35}
 .year-mark{display:flex;align-items:center;justify-content:center;min-height:118px;margin-top:22px;background:var(--black);color:var(--yellow);font-size:clamp(2.5rem,5vw,4.6rem);font-weight:900;letter-spacing:-.08em}
+.cover-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:stretch;margin-top:22px}
+.cover-bottom .year-mark{margin-top:0}
+.cover-qr{width:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:0;padding:7px;background:var(--white);border:2px solid var(--black);box-shadow:6px 6px 0 var(--black);text-align:center}
+.cover-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.cover-qr figcaption{font-size:.58rem;font-weight:800;line-height:1.2;color:var(--black)}
 .numbered-task{margin:20px 0 0;padding:16px 18px;background:var(--white);border-left:8px solid var(--yellow)}
 .task-number{display:grid;place-items:center;min-height:58px;background:var(--yellow);color:var(--black);font-size:1.8rem;font-weight:900;letter-spacing:-.07em}
 .black .task-number{background:var(--yellow);color:var(--black)}
@@ -131,6 +136,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
  .cover-frame img{height:78px}
  .cover-frame figcaption{font-size:.42rem;padding-top:4px}
  .year-mark{min-height:64px;margin-top:10px;font-size:1.8rem}
+ .cover-bottom{gap:7px;margin-top:10px}
+ .cover-bottom .year-mark{min-height:74px;font-size:1.7rem}
+ .cover-qr{width:76px;padding:4px;gap:3px;box-shadow:4px 4px 0 var(--black)}
+ .cover-qr figcaption{font-size:.45rem}
  .image-layout{grid-template-columns:1fr;gap:14px}
  .image-frame{padding:8px;box-shadow:5px 5px 0 var(--yellow)}
  .image-frame img{height:min(27vh,220px)}
@@ -172,7 +181,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
    <p class="cover-kicker">Geschichte · Lernbereich 19. Jahrhundert</p>
    <h1>Märzrevolution<br>1848</h1>
    <p class="lead">Wie beurteilt die Karikatur die Revolution?</p>
-   <div class="year-mark">1848</div>
+   <div class="cover-bottom"><div class="year-mark">1848</div><figure class="cover-qr"><img src="qr-maerzrevolution.png" alt="QR-Code zum Aufrufen des verknüpften Materials."><figcaption>QR-Code scannen</figcaption></figure></div>
   </div>
   <figure class="cover-frame">
    <img src="wienmuseum-88465.jpg" alt="Ausschnitt aus der Karikatur „Wie der deutsche Michel in Wuth geräth“ von 1848.">
