@@ -52,7 +52,7 @@ h3{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:800}
 .numbered-task{margin:20px 0 0;padding:16px 18px;background:var(--white);border-left:8px solid var(--yellow)}
 .task-number{display:grid;place-items:center;min-height:58px;background:var(--yellow);color:var(--black);font-size:1.8rem;font-weight:900;letter-spacing:-.07em}
 .black .task-number{background:var(--yellow);color:var(--black)}
-.task-text{margin:0;font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:600;line-height:1.45}
+.task-text{margin:0;color:var(--black);font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:600;line-height:1.45}
 .task-meta{display:inline-block;margin-top:12px;padding:4px 10px;background:var(--yellow-soft);color:var(--black);font-size:.78rem;font-weight:800}
 .yellow .task-meta{background:var(--black);color:var(--yellow)}
 .black .task-meta{background:var(--yellow);color:var(--black)}
@@ -87,6 +87,26 @@ h3{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:800}
 .work-card strong{display:block;margin-bottom:5px;color:var(--yellow);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
 .work-card span{font-size:.86rem;line-height:1.4}
 .sentence-model{margin-top:16px;padding:13px 15px;background:var(--yellow);color:var(--black);font-size:.85rem;font-weight:700;line-height:1.4}
+.reflection-slide .work-card{min-height:122px;padding:18px}
+.reflection-slide .work-card strong{font-size:.92rem}
+.reflection-slide .work-card span{font-size:1rem;line-height:1.5}
+.reflection-slide .sentence-model{padding:16px 18px;font-size:1rem;line-height:1.5}
+.judgement-slide .numbered-task{border-left-width:12px;padding:18px 20px}
+.judgement-slide .task-text{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.5}
+.judgement-slide .work-card{min-height:130px;padding:18px}
+.judgement-slide .work-card strong{font-size:.9rem}
+.judgement-slide .work-card span{font-size:1rem;line-height:1.5}
+.method-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.method-detail-card{padding:20px 22px;background:#202020;border-left:8px solid var(--yellow);color:var(--white)}
+.method-detail-card h3{margin:0 0 12px;color:var(--yellow);font-size:clamp(1.25rem,2vw,1.8rem)}
+.method-detail-card p{margin:0 0 10px;font-size:1rem;line-height:1.48}
+.method-detail-card ul{margin:8px 0 0;padding-left:1.2em}
+.method-detail-card li{margin:5px 0;font-size:.95rem;line-height:1.42}
+.method-hint{margin:16px 0 0;padding:13px 16px;background:var(--yellow);color:var(--black);font-size:.92rem;font-weight:800;line-height:1.4}
+.judgement-types{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.judgement-types article{padding:15px 17px;background:#202020;border-top:6px solid var(--yellow);color:var(--white)}
+.judgement-types h3{margin:0 0 7px;color:var(--yellow)}
+.judgement-types p{margin:0;font-size:.92rem;line-height:1.45}
 .presenting .topbar{display:none}.presenting main{padding:0}.presenting .deck{width:min(100vw,calc((100dvh - 66px)*1.7778))}.presenting .controls{background:#111}
 .controls{height:66px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--white)}
 .nav-button{min-width:110px}
@@ -122,6 +142,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
  .work-grid{gap:7px;margin-top:10px}
  .work-card{padding:9px}
  .work-card span{font-size:.72rem}
+ .method-detail-grid,.judgement-types{grid-template-columns:1fr;gap:8px}
+ .method-detail-card{padding:12px}
+ .method-detail-card li,.method-detail-card p{font-size:.78rem}
+ .method-hint{font-size:.76rem;padding:10px}
+ .reflection-slide .work-card{min-height:0;padding:10px}
+ .reflection-slide .work-card span,.judgement-slide .work-card span{font-size:.8rem}
+ .judgement-slide .numbered-task{padding:12px}
  h2{font-size:clamp(1.5rem,6.6vw,2.5rem);margin-bottom:12px}
  .lead{font-size:1rem;margin-top:12px}
  .lesson-question{padding:12px;font-size:1.2rem}
@@ -179,7 +206,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
   </div>
  </section>
 
- <section class="slide aside-layout" aria-label="Aufgabe 3: Beobachtungen austauschen">
+ <section class="slide aside-layout reflection-slide" aria-label="Aufgabe 3: Beobachtungen austauschen">
   <div class="content">
    
    <h2>Von der Beobachtung zur Frage</h2>
@@ -205,6 +232,45 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
     <div class="method-card"><b>04</b><h3>Urteilen</h3><p>Nur wenn verlangt: Sachurteil aus der Zeitperspektive oder Werturteil aus heutiger Sicht</p></div>
    </div>
    <p class="key-note">Die vier Hauptschritte werden in dieser Reihenfolge eingehalten. Einzelaspekte werden passend zum Bild ausgewählt.</p>
+  </div>
+ </section>
+
+ <section class="slide" aria-label="Methodenblatt: Formal erschließen und beschreiben">
+  <div class="content">
+   <h2>1. Erschließen und 2. beschreiben</h2>
+   <div class="method-detail-grid">
+    <article class="method-detail-card">
+     <h3>Formale Erschließung</h3>
+     <p>Halte die grundlegenden Angaben zur Karikatur fest:</p>
+     <ul><li>Titel und Autor</li><li>Quellenart und Thema</li><li>Erscheinungsjahr und Erscheinungsort</li></ul>
+    </article>
+    <article class="method-detail-card">
+     <h3>Beschreibung</h3>
+     <p>Gehe vom Allgemeinen zum Besonderen:</p>
+     <ul><li>Vordergrund, Hintergrund, Bildzentrum und Rand</li><li>Anordnung, Beziehungen und Handlungen der Figuren</li><li>Texte, Aussagen und Verhältnis von Text und Bild</li><li>Mimik, Gestik, Kleidung, Symbole und Gegenstände</li></ul>
+    </article>
+   </div>
+   <p class="method-hint">Beschreibe zunächst sachlich, was zu sehen ist. Die Bedeutung erklärst du erst im nächsten Schritt.</p>
+  </div>
+ </section>
+
+ <section class="slide black" aria-label="Methodenblatt: Deuten und urteilen">
+  <div class="content">
+   <h2>3. Deuten und 4. urteilen</h2>
+   <div class="method-detail-grid">
+    <article class="method-detail-card">
+     <h3>Deutung</h3>
+     <ul><li>Entschlüssele Bildsprache und Symbole.</li><li>Erkläre Übertreibung, Ironie, Metaphern und Personifizierungen.</li><li>Ordne die Karikatur in den historischen Zusammenhang ein.</li><li>Formuliere Kernaussage, Absicht und mögliche Wirkung.</li></ul>
+    </article>
+    <article class="method-detail-card">
+     <h3>Urteil · falls verlangt</h3>
+     <div class="judgement-types">
+      <article><h3>Sachurteil</h3><p>Gibt die Karikatur den historischen Hintergrund angemessen wieder? Beurteile aus der Sicht eines Zeitgenossen.</p></article>
+      <article><h3>Werturteil</h3><p>Bewerte die dargestellte Problematik aus heutiger Sicht und begründe deine eigene Position.</p></article>
+     </div>
+    </article>
+   </div>
+   <p class="method-hint">Wähle die Einzelaspekte passend zur Karikatur aus. Arbeite die Punkte nicht schematisch ab.</p>
   </div>
  </section>
 
@@ -236,7 +302,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
   </div>
  </section>
 
- <section class="slide black" aria-label="Aufgabe 7: Urteil formulieren">
+ <section class="slide black judgement-slide" aria-label="Aufgabe 7: Urteil formulieren">
   <div class="content">
    
    <h2>Wie beurteilst du die Darstellung?</h2>
@@ -252,7 +318,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
 </main>
 <footer class="controls" aria-label="Foliensteuerung">
  <button class="nav-button" id="prev" type="button" disabled>← Zurück</button>
- <span class="counter" id="counter" aria-live="polite">1 / 8</span>
+ <span class="counter" id="counter" aria-live="polite">1 / 10</span>
  <button class="nav-button" id="next" type="button">Weiter →</button>
 </footer>
 <dialog class="zoom-dialog" id="zoomDialog" aria-label="Vergrößerte Karikatur">
