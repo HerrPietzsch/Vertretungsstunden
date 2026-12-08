@@ -109,6 +109,8 @@ h3{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:800}
 .judgement-types p{margin:0;font-size:.92rem;line-height:1.45}
 .presenting .topbar{display:none}.presenting main{padding:0}.presenting .deck{width:min(100vw,calc((100dvh - 66px)*1.7778))}.presenting .controls{background:#111}
 .controls{height:66px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--white)}
+.cartoon-button{position:absolute;left:clamp(12px,2vw,28px);border:2px solid var(--yellow);padding:8px 11px;background:var(--yellow);color:var(--black);font-size:.76rem;font-weight:800;cursor:pointer}
+.cartoon-button:hover{background:var(--white)}
 .nav-button{min-width:110px}
 .nav-button:disabled{opacity:.35;cursor:default}
 .counter{min-width:52px;text-align:center;font-size:.8rem;font-weight:800}
@@ -153,6 +155,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
  .lead{font-size:1rem;margin-top:12px}
  .lesson-question{padding:12px;font-size:1.2rem}
  .controls{height:62px;gap:7px}
+ .cartoon-button{left:7px;padding:7px 8px;font-size:.65rem}
  .nav-button{min-width:88px;padding:8px 6px;font-size:.72rem}
 }
 </style>
@@ -316,6 +319,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
 </div>
 </main>
 <footer class="controls" aria-label="Foliensteuerung">
+ <button class="cartoon-button" id="cartoonShortcut" type="button" title="Karikatur ansehen">⌕ Karikatur</button>
  <button class="nav-button" id="prev" type="button" disabled>← Zurück</button>
  <span class="counter" id="counter" aria-live="polite">1 / 10</span>
  <button class="nav-button" id="next" type="button">Weiter →</button>
@@ -330,7 +334,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
  <div class="zoom-viewport"><img id="zoomImage" src="wienmuseum-88465.jpg" alt="Vergrößerte Ansicht der Karikatur von 1848."></div>
 </dialog>
 <script>
-(()=>{const start=document.getElementById('startPresentation');const enterPresentation=()=>{document.body.classList.add('presenting');if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};start.addEventListener('click',enterPresentation);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presenting')});const slides=[...document.querySelectorAll('.slide')];let i=0;const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('active',i===j));counter.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1}prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.target.matches('button,a'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft')show(i-1)});const d=document.getElementById('zoomDialog'),img=document.getElementById('zoomImage');let z=1;function setZoom(v){z=Math.max(1,Math.min(3,v));img.classList.toggle('zoomed',z>1);img.style.width=z===1?'auto':(z*100)+'%'}document.getElementById('openZoom').onclick=()=>{setZoom(1);d.showModal()};document.getElementById('closeZoom').onclick=()=>d.close();document.getElementById('zoomIn').onclick=()=>setZoom(z+.25);document.getElementById('zoomOut').onclick=()=>setZoom(z-.25);document.getElementById('zoomReset').onclick=()=>setZoom(1);d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
+(()=>{const start=document.getElementById('startPresentation');const enterPresentation=()=>{document.body.classList.add('presenting');if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})};start.addEventListener('click',enterPresentation);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presenting')});const slides=[...document.querySelectorAll('.slide')];let i=0;const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('active',i===j));counter.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1}prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.target.matches('button,a'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft')show(i-1)});const d=document.getElementById('zoomDialog'),img=document.getElementById('zoomImage');let z=1;function setZoom(v){z=Math.max(1,Math.min(3,v));img.classList.toggle('zoomed',z>1);img.style.width=z===1?'auto':(z*100)+'%'}const openCartoon=()=>{setZoom(1);d.showModal()};document.getElementById('openZoom').onclick=openCartoon;document.getElementById('cartoonShortcut').onclick=openCartoon;document.getElementById('closeZoom').onclick=()=>d.close();document.getElementById('zoomIn').onclick=()=>setZoom(z+.25);document.getElementById('zoomOut').onclick=()=>setZoom(z-.25);document.getElementById('zoomReset').onclick=()=>setZoom(1);d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 </script>
 </body>
 </html>
