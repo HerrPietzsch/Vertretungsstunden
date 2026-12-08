@@ -3,130 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#56643d">
 <title>Märzrevolution 1848 · Geschichte Klasse 8</title>
 <style>
-:root{--dark:#151515;--paper:#f3f1ec;--white:#fff;--red:#a12c27;--ink:#171717;--muted:#595852;--line:#c9c6be}
+:root{--olive:#56643d;--sage:#a3bda8;--ivory:#faf9ec;--ink:#151713;--line:#c8c9b8;--white:#fff}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--dark);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+html,body{margin:0;min-height:100%;background:#111;color:var(--ink);font-family:"Century Gothic","Trebuchet MS",Arial,sans-serif}
 body{min-height:100vh;display:flex;flex-direction:column}
-header{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;color:#f3f1ec;border-bottom:1px solid #ffffff30;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+header{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;color:var(--ivory);font-size:12px;letter-spacing:.11em;text-transform:uppercase}
 header a{color:inherit;text-decoration:none}
-header span{color:#aaa}
-main{flex:1;display:grid;place-items:center;padding:16px}
+main{flex:1;display:grid;place-items:center;padding:10px 16px}
 .deck{width:min(1440px,96vw,143vh)}
-.slide{display:none;position:relative;aspect-ratio:16/9;overflow:auto;background:var(--paper);padding:clamp(28px,5vw,72px);align-items:center}
+.slide{display:none;position:relative;aspect-ratio:16/9;overflow:auto;background:var(--ivory);color:var(--olive);padding:clamp(28px,5vw,72px);align-items:center}
 .slide.active{display:flex}
-.slide.dark{background:var(--dark);color:var(--white)}
-.content{width:min(1100px,100%);margin:auto}
-.kicker{margin:0 0 18px;color:var(--red);font-size:clamp(13px,1.3vw,17px);font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-.dark .kicker{color:#cf625a}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
-h1{font-size:clamp(54px,8vw,108px);line-height:.98;letter-spacing:-.04em}
-h2{font-size:clamp(38px,5.3vw,72px);line-height:1.04;letter-spacing:-.035em;margin-bottom:22px}
-h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}
-p,li{font-size:clamp(19px,2vw,27px);line-height:1.42}
-.lead{max-width:900px;color:#44423d;font-size:clamp(23px,3vw,38px);line-height:1.3}
-.dark .lead{color:#ddd9d2}
-.red-line{width:48px;height:3px;background:var(--red);margin:22px 0}
-.dark .red-line{background:#cf625a}
-.button{display:inline-block;margin-top:18px;padding:14px 20px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
-.small{font-size:15px;line-height:1.45;color:var(--muted)}
-.dark .small{color:#c8c5bf}
-.goal{margin-top:24px;padding:18px 22px;border-left:4px solid var(--red);background:#fff;font-size:clamp(19px,2vw,26px);line-height:1.4}
-.image-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:center;gap:clamp(22px,4vw,56px)}
-figure{margin:0;padding:12px;background:#fff;border:1px solid var(--line)}
-figure img{display:block;width:100%;height:min(40vh,430px);object-fit:contain;filter:grayscale(1)}
-figcaption{margin-top:9px;color:#55524c;font-size:13px;line-height:1.35}
-.observation{padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(19px,2vw,25px);line-height:1.4}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
-.step{padding:16px;background:#fff;border-top:4px solid var(--ink)}
-.step:nth-child(3){border-color:var(--red)}
-.step b{display:block;margin-bottom:10px;color:var(--red);font-size:14px;letter-spacing:.1em}
-.step strong{font:700 clamp(20px,2.2vw,28px) Georgia,"Times New Roman",serif}
-.work-list{margin:0;padding:0;list-style:none;counter-reset:work}
-.work-list li{counter-increment:work;display:grid;grid-template-columns:42px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:clamp(17px,1.8vw,23px)}
-.work-list li:before{content:counter(work);color:var(--red);font-family:Georgia,serif;font-size:25px;font-weight:700}
-.work-list strong{font-weight:700}
-.note{margin-top:18px;padding:14px 18px;background:#e6e3dc;font-size:clamp(16px,1.6vw,21px);line-height:1.4}
-footer{height:58px;display:flex;align-items:center;justify-content:center;gap:16px;color:#f3f1ec}
-footer button{border:1px solid #d0cec8;background:transparent;color:inherit;padding:10px 16px;font:700 14px Arial;cursor:pointer}
+.slide.olive{background:var(--olive);color:var(--white)}
+.slide.cover{justify-content:center;text-align:center;background:#111 url("https://sammlung.wienmuseum.at/images/objects/14348/1945158_full.jpg") center 48%/cover no-repeat;color:#fff}
+.slide.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a08d9,#090a08a6 52%,#090a087d)}
+.cover-content{position:relative;z-index:1;width:min(1250px,100%);margin:auto}
+.content{width:min(1500px,100%);margin:auto;position:relative;z-index:1}
+.topline{position:absolute;top:7%;left:6%;right:6%;height:1px;background:#ffffffa8}
+.bottomline{position:absolute;bottom:7%;left:6%;right:6%;height:1px;background:#ffffffa8}
+.sage-mark{position:absolute;left:8%;bottom:10%;width:clamp(70px,12vw,180px);height:22px;background:var(--sage);opacity:.85}
+.kicker{margin:0 0 16px;font-size:clamp(13px,1.4vw,19px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
+.olive .kicker,.cover .kicker{color:var(--sage)}
+h1,h2,h3{font-family:"Century Gothic","Trebuchet MS",Arial,sans-serif;font-weight:400;margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(54px,8.2vw,116px);line-height:1.02}
+h2{font-size:clamp(37px,5.1vw,76px);line-height:1.08;margin:0 0 20px}
+h3{font-size:clamp(21px,2.1vw,30px);line-height:1.15}
+p,li{font-size:clamp(18px,1.9vw,28px);line-height:1.42}
+.lead{max-width:1100px;font-size:clamp(21px,2.5vw,36px);line-height:1.38}
+.cover .kicker{color:var(--sage)}
+.cover .lead{margin:22px auto 0;color:#f5f3ec}
+.cover h1{max-width:1200px;margin:12px auto 0;color:#fff}
+.cover .blooket-title{margin:12px auto 0;font-size:clamp(20px,2.3vw,31px);letter-spacing:.15em;text-transform:uppercase}
+.join{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;padding:13px 22px;background:var(--sage);color:#182014;text-decoration:none;font-size:17px;font-weight:700;letter-spacing:.04em}
+.cover .small{color:#f2f0e8;margin:10px 0 0;font-size:15px}
+.rule{height:1px;background:var(--sage);margin:24px 0}
+.goal{max-width:1150px;margin-top:22px;padding:16px 0 16px 22px;border-left:4px solid var(--sage);font-size:clamp(20px,2.15vw,30px);line-height:1.45;color:inherit}
+.source-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);align-items:center;gap:clamp(22px,3.8vw,60px)}
+figure{margin:0}
+figure img{display:block;width:100%;height:min(48vh,580px);object-fit:contain;background:#e6e2d5}
+figcaption{margin-top:11px;color:#43473c;font-size:clamp(12px,1.05vw,15px);line-height:1.4}
+figcaption a{color:var(--olive);text-decoration:underline;text-underline-offset:2px}
+.prompt{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(19px,2vw,27px);line-height:1.45;color:var(--ink)}
+.olive .prompt{border-color:#ffffff73;color:#fff}
+.method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:26px 0}
+.method{padding:16px 14px;border-top:3px solid var(--sage);color:var(--olive)}
+.method b{display:block;margin-bottom:12px;color:var(--olive);font-size:clamp(15px,1.4vw,19px);letter-spacing:.1em}
+.method h3{margin-bottom:10px;color:var(--olive)}
+.method p{margin:0;color:#31352c;font-size:clamp(16px,1.6vw,23px)}
+.work-list{margin:10px 0 0;padding:0;list-style:none;counter-reset:work}
+.work-list li{counter-increment:work;display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:start;padding:11px 0;border-top:1px solid #ffffff70;color:#fff;font-size:clamp(17px,1.7vw,24px);line-height:1.38}
+.work-list li:before{content:counter(work);color:var(--sage);font-size:25px;font-weight:700}
+.time{color:var(--sage);font-size:.77em;white-space:nowrap;letter-spacing:.04em}
+.finish{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff70;color:#fff;font-size:clamp(16px,1.6vw,22px);line-height:1.4}
+footer{height:56px;display:flex;align-items:center;justify-content:center;gap:15px;color:#f2f0e8}
+footer button{border:1px solid #d5d8c8;background:transparent;color:inherit;padding:9px 16px;font:600 14px "Century Gothic","Trebuchet MS",Arial,sans-serif;cursor:pointer}
 footer button:disabled{opacity:.35;cursor:default}
-.counter{min-width:52px;text-align:center;font-size:13px;color:#ddd}
-@media(max-width:760px){
- header{height:48px;padding:0 14px;font-size:10px}
+.counter{min-width:50px;text-align:center;color:#ddd;font-size:13px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+@media(max-width:820px){
+ header{height:40px;padding:0 12px;font-size:10px}
  main{padding:8px}
  .deck{width:96vw}
- .slide{aspect-ratio:auto;min-height:calc(100dvh - 130px);padding:25px 20px}
- .image-layout{grid-template-columns:1fr}
- figure img{height:min(40vh,430px)}
- .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .step{padding:12px}
- .step strong{font-size:19px}
- footer{height:52px;gap:8px}
+ .slide{aspect-ratio:auto;min-height:calc(100dvh - 112px);padding:25px 20px}
+ .source-layout{grid-template-columns:1fr}
+ figure img{height:min(45vh,430px)}
+ .method-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .method{padding:12px 10px}
+ .method p{font-size:17px}
+ .work-list li{grid-template-columns:30px 1fr;gap:9px}
+ .time{grid-column:2}
+ footer{height:48px;gap:8px}
 }
 </style>
 </head>
 <body>
-<header><a href="../../">VERTRETUNGS<span>STUNDEN</span></a><div>Geschichte · Klasse 8</div></header>
+<header><a href="../../">VERTRETUNGSSTUNDEN</a><span>Geschichte · Klasse 8</span></header>
 <main><div class="deck">
-<section class="slide dark active">
- <div class="content">
+<section class="slide cover active">
+ <div class="topline"></div><div class="bottomline"></div><div class="sage-mark" aria-hidden="true"></div>
+ <div class="cover-content">
   <p class="kicker">Geschichte · Märzrevolution 1848</p>
-  <h1>Was forderten<br>die Menschen?</h1>
-  <div class="red-line"></div>
-  <p class="lead">Kurze Wiederholung · 5 Minuten</p>
-  <a class="button" href="https://play.blooket.com/play" target="_blank" rel="noopener">Blooket öffnen</a>
-  <p class="small">Spielcode eingeben · Nickname verwenden, an dem dich die Lehrkraft erkennt</p>
+  <h1>Der deutsche Michel<br>in Wuth</h1>
+  <p class="blooket-title">Blooket · Wiederholung</p>
+  <p class="lead">Startet mit dem Spielcode an der Tafel. (5 Minuten)</p>
+  <a class="join" href="https://play.blooket.com/play" target="_blank" rel="noopener">Blooket öffnen</a>
  </div>
 </section>
-<section class="slide">
+<section class="slide olive">
  <div class="content">
   <p class="kicker">Thema und Ziel · 2 Minuten</p>
-  <h2>Eine Karikatur zu den Märzforderungen untersuchen</h2>
-  <p class="lead">Wir erklären, welche politische Botschaft die Karikatur vermittelt.</p>
-  <div class="goal"><strong>Am Ende kannst du</strong> die Darstellung mit dem Methodenblatt untersuchen und die Kritik des Zeichners mit Bildbelegen erklären.</div>
+  <h2>Wie zeigt die Karikatur die Revolution von 1848?</h2>
+  <div class="rule"></div>
+  <p class="lead">Wir untersuchen, was den deutschen Michel in Wut versetzt und welche politische Aussage die Karikatur vermittelt.</p>
+  <div class="goal"><strong>Am Ende kannst du</strong> die Bildaussage mithilfe des Methodenblatts Schritt für Schritt erklären und mit Bilddetails belegen.</div>
  </div>
 </section>
 <section class="slide">
  <div class="content">
-  <p class="kicker">Karikatur · 1848 · 3 Minuten</p>
-  <div class="image-layout">
+  <p class="kicker">Karikatur · 1848 · erster Blick · 3 Minuten</p>
+  <div class="source-layout">
    <figure>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Maerzforderungen.png" alt="Karikatur von 1848: Eine allegorische Frauenfigur trägt Beschriftungen zu den Märzforderungen; Vox populi wird als Flatulenz dargestellt.">
-    <figcaption>Unbekannter Künstler, „Die allgemeinen Wünsche sämmtlicher Völker“, 1848 · <a href="https://commons.wikimedia.org/wiki/File:Maerzforderungen.png" target="_blank" rel="noopener">Wikimedia Commons · gemeinfrei</a></figcaption>
+    <img src="https://sammlung.wienmuseum.at/images/objects/14348/1945158_full.jpg" alt="Karikatur von 1848: Der deutsche Michel gerät in Wut; im Bild sind unter anderem Metternich, Friedrich Hecker, Ludwig I. von Bayern und Lola Montez dargestellt.">
+    <figcaption>„Wie der deutsche Michel in Wuth geräth“, 1848 · Kreidelithografie · Druck und Verlag: Eduard Gustav May, Frankfurt am Main · Wien Museum, Inv.-Nr. 88465 · <a href="https://sammlung.wienmuseum.at/objekt/14348-wie-der-deutsche-michel-in-wuth-geraeth-karikatur-auf-die-revolution-1848-unter-den-dargestellten-metternich-friedrich-hecker-ludwig-i-von-bayern-und-lola-montez/" target="_blank" rel="noopener">CC0 · Objektdatensatz</a></figcaption>
    </figure>
    <div>
     <h2>Betrachtet das Bild.</h2>
-    <p class="observation">Was seht ihr? Achtet auf Beschriftungen, Körperhaltung und Bildzeichen. Beschreibt zunächst nur, ohne zu deuten.</p>
+    <p class="prompt">Achtet auf den deutschen Michel, die dargestellten Personen, ihre Gesten und den Text. Beschreibt zunächst nur, was ihr seht.</p>
    </div>
   </div>
  </div>
 </section>
 <section class="slide">
  <div class="content">
-  <p class="kicker">Methode · Methodenblatt · 5 Minuten</p>
-  <h2>Vier Schritte der Karikaturinterpretation</h2>
-  <div class="steps">
-   <div class="step"><b>01</b><strong>Formale Erschließung</strong></div>
-   <div class="step"><b>02</b><strong>Beschreibung</strong></div>
-   <div class="step"><b>03</b><strong>Deutung</strong></div>
-   <div class="step"><b>04</b><strong>Urteil</strong></div>
+  <p class="kicker">Methodenblatt · Schritte wiederholen · 5 Minuten</p>
+  <h2>Eine Karikatur in vier Schritten untersuchen</h2>
+  <div class="method-grid">
+   <div class="method"><b>01</b><h3>Formal erschließen</h3><p>Wer? Was? Wann? Wo?</p></div>
+   <div class="method"><b>02</b><h3>Beschreiben</h3><p>Was ist zu sehen?</p></div>
+   <div class="method"><b>03</b><h3>Deuten</h3><p>Was bedeuten Bildzeichen und Text?</p></div>
+   <div class="method"><b>04</b><h3>Urteilen</h3><p>Wie ist die Aussage zu bewerten?</p></div>
   </div>
-  <p class="lead">Schlagt das Methodenblatt auf. Lest die vier Schritte und klärt kurz, was jeweils zu tun ist.</p>
+  <p class="lead">Schlagt das Methodenblatt auf und ordnet die Schritte den passenden Erläuterungen zu.</p>
  </div>
 </section>
-<section class="slide">
+<section class="slide olive">
  <div class="content">
-  <p class="kicker">Arbeitsauftrag · Methodenblatt anwenden</p>
+  <p class="kicker">Arbeitsauftrag · Methodenblatt anwenden · 30 Minuten</p>
   <h2>Untersucht die Karikatur Schritt für Schritt.</h2>
   <ol class="work-list">
-   <li><div><strong>Formal erschließen:</strong> Notiert Titel, Urheber, Quellenart, Jahr und Thema. (EA · 3 Min.)</div></li>
-   <li><div><strong>Beschreiben:</strong> Haltet die dargestellte Figur, Beschriftungen und Bildzeichen sachlich fest. (PA · 5 Min.)</div></li>
-   <li><div><strong>Deuten:</strong> Erklärt die Forderungen und die Darstellung von „Vox populi“. Bezieht euer Wissen zu 1848 ein. Formuliert die Kritik des Zeichners. (PA · 12 Min.)</div></li>
-   <li><div><strong>Urteilen:</strong> Beurteilt die Aussage der Karikatur und belegt euer Urteil mit einem Bilddetail. (EA · 6 Min.)</div></li>
+   <li><div><strong>Formal erschließen:</strong> Notiert Titel, Bildart, Urheber/Verlag und Jahr.</div><span class="time">EA · 3 Min.</span></li>
+   <li><div><strong>Beschreiben:</strong> Beschreibt Figuren, Gesten, Bildaufbau und den gedruckten Text sachlich.</div><span class="time">PA · 5 Min.</span></li>
+   <li><div><strong>Deuten:</strong> Identifiziert die dargestellten Personen. Erklärt, was ihre Handlungen und der Text über die politischen Verhältnisse 1848 aussagen.</div><span class="time">PA · 14 Min.</span></li>
+   <li><div><strong>Urteilen:</strong> Beurteilt die Aussage der Karikatur und belegt euer Urteil mit einem Bilddetail.</div><span class="time">EA · 4 Min.</span></li>
   </ol>
-  <div class="note"><strong>Zum Schluss:</strong> Vergleicht eure Deutung mit einem anderen Paar und ergänzt, wenn nötig, einen Beleg. (PA · 4 Min.)</div>
+  <p class="finish"><strong>Abschluss:</strong> Vergleicht eure Deutung mit einem anderen Paar und ergänzt einen passenden Beleg. (PA · 4 Min.)</p>
  </div>
 </section>
 </div></main>
