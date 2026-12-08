@@ -108,8 +108,8 @@ h3{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:800}
 .judgement-types h3{margin:0 0 7px;color:var(--yellow)}
 .judgement-types p{margin:0;font-size:.92rem;line-height:1.45}
 .presenting .topbar{display:none}.presenting main{padding:0}.presenting .deck{width:min(100vw,calc((100dvh - 66px)*1.7778))}.presenting .controls{background:#111}
-.controls{height:66px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--white)}
-.cartoon-button{position:absolute;left:clamp(12px,2vw,28px);border:2px solid var(--yellow);padding:8px 11px;background:var(--yellow);color:var(--black);font-size:.76rem;font-weight:800;cursor:pointer}
+.controls{position:relative;height:66px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--white)}
+.cartoon-button{position:absolute;left:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);border:2px solid var(--yellow);padding:8px 11px;background:var(--yellow);color:var(--black);font-size:.76rem;font-weight:800;cursor:pointer}
 .cartoon-button:hover{background:var(--white)}
 .nav-button{min-width:110px}
 .nav-button:disabled{opacity:.35;cursor:default}
@@ -154,7 +154,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
  h2{font-size:clamp(1.5rem,6.6vw,2.5rem);margin-bottom:12px}
  .lead{font-size:1rem;margin-top:12px}
  .lesson-question{padding:12px;font-size:1.2rem}
- .controls{height:62px;gap:7px}
+ .controls{height:62px;gap:7px;padding-left:100px}
  .cartoon-button{left:7px;padding:7px 8px;font-size:.65rem}
  .nav-button{min-width:88px;padding:8px 6px;font-size:.72rem}
 }
