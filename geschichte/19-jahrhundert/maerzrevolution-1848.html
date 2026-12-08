@@ -42,8 +42,8 @@ p,li{font-size:clamp(18px,1.9vw,28px);line-height:1.42}
 .goal{max-width:1150px;margin-top:22px;padding:16px 0 16px 22px;border-left:4px solid var(--sage);font-size:clamp(20px,2.15vw,30px);line-height:1.45;color:inherit}
 .source-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);align-items:center;gap:clamp(22px,3.8vw,60px)}
 figure{margin:0}
-figure img{display:block;width:100%;height:min(42vh,500px);object-fit:contain;background:#e6e2d5}
-figcaption{margin-top:11px;color:#43473c;font-size:clamp(12px,1.05vw,15px);line-height:1.4}
+figure img{display:block;width:100%;height:min(34vh,380px);object-fit:contain;background:#e6e2d5}
+figcaption{margin-top:8px;color:#43473c;font-size:clamp(12px,1.05vw,15px);line-height:1.4}
 figcaption a{color:var(--olive);text-decoration:underline;text-underline-offset:2px}
 .prompt{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(19px,2vw,27px);line-height:1.45;color:var(--ink)}
 .olive .prompt{border-color:#ffffff73;color:#fff}
@@ -52,11 +52,17 @@ figcaption a{color:var(--olive);text-decoration:underline;text-underline-offset:
 .method b{display:block;margin-bottom:12px;color:var(--olive);font-size:clamp(15px,1.4vw,19px);letter-spacing:.1em}
 .method h3{margin-bottom:10px;color:var(--olive)}
 .method p{margin:0;color:#31352c;font-size:clamp(16px,1.6vw,23px)}
-.work-list{margin:10px 0 0;padding:0;list-style:none;counter-reset:work}
-.work-list li{counter-increment:work;display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid #ffffff70;color:#fff;font-size:clamp(16px,1.55vw,21px);line-height:1.28}
-.work-list li:before{content:counter(work);color:var(--sage);font-size:25px;font-weight:700}
+.work-list{margin:10px 0 0;padding-left:1.35em;list-style:decimal}
+.work-list li{padding:9px 0;border-top:1px solid #ffffff70;color:#fff;font-size:clamp(17px,1.65vw,23px);line-height:1.32}
 .time{color:var(--sage);font-size:.77em;white-space:nowrap;letter-spacing:.04em}
 .finish{margin-top:10px;padding-top:9px;border-top:1px solid #ffffff70;color:#fff;font-size:clamp(15px,1.45vw,20px);line-height:1.3}
+.zoom-open{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:7px 12px;border:1px solid var(--olive);background:var(--ivory);color:var(--olive);font:600 15px "Century Gothic","Trebuchet MS",Arial,sans-serif;cursor:pointer}
+.zoom-dialog{width:min(94vw,1400px);max-width:94vw;max-height:92dvh;border:0;background:var(--ivory);color:var(--olive);padding:16px}
+.zoom-dialog::backdrop{background:rgba(0,0,0,.82)}
+.zoom-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px}
+.zoom-toolbar button{border:1px solid var(--olive);background:var(--ivory);color:var(--olive);padding:8px 12px;font:600 15px "Century Gothic","Trebuchet MS",Arial,sans-serif;cursor:pointer}
+.zoom-viewport{max-height:78dvh;overflow:auto;background:#e6e2d5;text-align:center}
+.zoom-viewport img{display:block;width:min(100%,1100px);height:auto;margin:auto}
 footer{height:56px;display:flex;align-items:center;justify-content:center;gap:15px;color:#f2f0e8}
 footer button{border:1px solid #d5d8c8;background:transparent;color:inherit;padding:9px 16px;font:600 14px "Century Gothic","Trebuchet MS",Arial,sans-serif;cursor:pointer}
 footer button:disabled{opacity:.35;cursor:default}
@@ -68,12 +74,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offse
  .deck{width:96vw}
  .slide{aspect-ratio:auto;height:calc(100dvh - 112px);min-height:0;padding:20px}
  .source-layout{grid-template-columns:1fr}
- figure img{height:min(38vh,360px)}
+ figure img{height:min(28vh,280px)}
  .method-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .method{padding:12px 10px}
  .method p{font-size:17px}
- .work-list li{grid-template-columns:30px 1fr;gap:9px}
- .time{grid-column:2}
+ .work-list li{font-size:17px;padding:7px 0}
  footer{height:48px;gap:8px}
 }
 </style>
@@ -86,15 +91,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offse
  <div class="cover-content">
   <p class="kicker">Geschichte · Märzrevolution 1848</p>
   <h1>Der deutsche Michel<br>in Wuth</h1>
-  <p class="blooket-title">Blooket · Wiederholung</p>
-  <p class="lead">Startet mit dem Spielcode an der Tafel. (5 Minuten)</p>
+  <p class="blooket-title">Blooket</p>
+  <p class="lead">1. Wiederholt euer Wissen zur Märzrevolution mit Blooket. (EA. 5 Min.)</p>
   <a class="join" href="https://play.blooket.com/play" target="_blank" rel="noopener">Blooket öffnen</a>
  </div>
 </section>
 <section class="slide olive">
  <div class="content">
-  <p class="kicker">Thema und Ziel · 2 Minuten</p>
-  <h2>Wie zeigt die Karikatur die Revolution von 1848?</h2>
+   <h2>Wie zeigt die Karikatur die Revolution von 1848?</h2>
   <div class="rule"></div>
   <p class="lead">Wir untersuchen, was den deutschen Michel in Wut versetzt und welche politische Aussage die Karikatur vermittelt.</p>
   <div class="goal"><strong>Am Ende kannst du</strong> die Bildaussage mithilfe des Methodenblatts Schritt für Schritt erklären und mit Bilddetails belegen.</div>
@@ -102,10 +106,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offse
 </section>
 <section class="slide">
  <div class="content">
-  <p class="kicker">Karikatur · 1848 · erster Blick · 3 Minuten</p>
-  <div class="source-layout">
+   <div class="source-layout">
    <figure>
-    <img src="wienmuseum-88465.jpg" alt="Karikatur von 1848: Der deutsche Michel gerät in Wut; im Bild sind unter anderem Metternich, Friedrich Hecker, Ludwig I. von Bayern und Lola Montez dargestellt." referrerpolicy="no-referrer" loading="eager">
+    <img id="cartoonImage" src="wienmuseum-88465.jpg" alt="Karikatur von 1848: Der deutsche Michel gerät in Wut; im Bild sind unter anderem Metternich, Friedrich Hecker, Ludwig I. von Bayern und Lola Montez dargestellt." referrerpolicy="no-referrer" loading="eager">
+    <button class="zoom-open" id="openZoom" type="button" aria-label="Karikatur mit der Lupe vergrößern">⌕ Vergrößern</button>
     <figcaption>„Wie der deutsche Michel in Wuth geräth“, 1848 · Kreidelithografie · Druck und Verlag: Eduard Gustav May, Frankfurt am Main · Wien Museum, Inv.-Nr. 88465 · <a href="https://sammlung.wienmuseum.at/objekt/14348-wie-der-deutsche-michel-in-wuth-geraeth-karikatur-auf-die-revolution-1848-unter-den-dargestellten-metternich-friedrich-hecker-ludwig-i-von-bayern-und-lola-montez/" target="_blank" rel="noopener">CC0 · Objektdatensatz</a></figcaption>
    </figure>
    <div>
@@ -117,8 +121,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offse
 </section>
 <section class="slide">
  <div class="content">
-  <p class="kicker">Methodenblatt · Schritte wiederholen · 5 Minuten</p>
-  <h2>Eine Karikatur in vier Schritten untersuchen</h2>
+   <h2>Eine Karikatur in vier Schritten untersuchen</h2>
   <div class="method-grid">
    <div class="method"><b>01</b><h3>Formal erschließen</h3><p>Wer? Was? Wann? Wo?</p></div>
    <div class="method"><b>02</b><h3>Beschreiben</h3><p>Was ist zu sehen?</p></div>
@@ -130,25 +133,33 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offse
 </section>
 <section class="slide olive">
  <div class="content">
-  <p class="kicker">Arbeitsauftrag · Methodenblatt anwenden · 30 Minuten</p>
-  <h2>Untersucht die Karikatur Schritt für Schritt.</h2>
+   <h2>Untersuche die Karikatur.</h2>
   <ol class="work-list">
-   <li><div><strong>Formal erschließen:</strong> Notiert Titel, Bildart, Urheber/Verlag und Jahr.</div><span class="time">EA · 3 Min.</span></li>
-   <li><div><strong>Beschreiben:</strong> Beschreibt Figuren, Gesten, Bildaufbau und den gedruckten Text sachlich.</div><span class="time">PA · 5 Min.</span></li>
-   <li><div><strong>Deuten:</strong> Identifiziert die dargestellten Personen. Erklärt, was ihre Handlungen und der Text über die politischen Verhältnisse 1848 aussagen.</div><span class="time">PA · 14 Min.</span></li>
-   <li><div><strong>Urteilen:</strong> Beurteilt die Aussage der Karikatur und belegt euer Urteil mit einem Bilddetail.</div><span class="time">EA · 4 Min.</span></li>
+   <li>Formal erschließen: Notiere Titel, Bildart, Urheber/Verlag und Jahr. (EA. 3 Min.)</li>
+   <li>Beschreibe Figuren, Gesten, Bildaufbau und den gedruckten Text sachlich. (PA. 5 Min.)</li>
+   <li>Deute die dargestellten Personen und erkläre, was ihre Handlungen und der Text über die politischen Verhältnisse 1848 aussagen. (PA. 14 Min.)</li>
+   <li>Beurteile die Aussage der Karikatur und belege dein Urteil mit einem Bilddetail. (EA. 4 Min.)</li>
+   <li>Vergleiche deine Deutung mit der eines anderen Paares und ergänzt einen passenden Beleg. (PA. 4 Min.)</li>
   </ol>
-  <p class="finish"><strong>Abschluss:</strong> Vergleicht eure Deutung mit einem anderen Paar und ergänzt einen passenden Beleg. (PA · 4 Min.)</p>
  </div>
 </section>
 </div></main>
+<dialog class="zoom-dialog" id="zoomDialog" aria-label="Vergrößerte Karikatur">
+ <div class="zoom-toolbar">
+  <button type="button" id="zoomOut" aria-label="Verkleinern">−</button>
+  <button type="button" id="zoomReset">Ganzes Bild</button>
+  <button type="button" id="zoomIn" aria-label="Vergrößern">+</button>
+  <button type="button" id="closeZoom">Schließen</button>
+ </div>
+ <div class="zoom-viewport"><img id="zoomImage" src="wienmuseum-88465.jpg" alt="Vergrößerte Ansicht der Karikatur von 1848."></div>
+</dialog>
 <footer>
  <button id="prev" type="button" disabled>← Zurück</button>
  <span class="counter" id="counter">1 / 5</span>
  <button id="next" type="button">Weiter →</button>
 </footer>
 <script>
-(()=>{const slides=[...document.querySelectorAll('.slide')];let i=0;const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('active',i===j));counter.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1}prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.target.matches('button,a'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft')show(i-1)});})();
+(()=>{const zoomDialog=document.getElementById('zoomDialog'),zoomImage=document.getElementById('zoomImage');let zoom=1;function setZoom(value){zoom=Math.max(1,Math.min(3,value));zoomImage.style.width=zoom===1?'min(100%, 1100px)':(zoom*100)+'%'}document.getElementById('openZoom').onclick=()=>{setZoom(1);zoomDialog.showModal()};document.getElementById('closeZoom').onclick=()=>zoomDialog.close();document.getElementById('zoomIn').onclick=()=>setZoom(zoom+.25);document.getElementById('zoomOut').onclick=()=>setZoom(zoom-.25);document.getElementById('zoomReset').onclick=()=>setZoom(1);zoomDialog.addEventListener('click',e=>{if(e.target===zoomDialog)zoomDialog.close()});const slides=[...document.querySelectorAll('.slide')];let i=0;const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('active',i===j));counter.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1}prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.target.matches('button,a'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft')show(i-1)});})();
 </script>
 </body>
 </html>
