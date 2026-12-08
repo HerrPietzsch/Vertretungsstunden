@@ -26,10 +26,15 @@ main{flex:1;min-height:0;display:grid;place-items:center;padding:10px 16px}
 .deck{width:min(1440px,96vw,calc((100dvh - 150px)*1.7778))}
 .slide{display:none;position:relative;aspect-ratio:16/9;overflow:hidden;align-items:center;padding:clamp(24px,4vw,58px);background:var(--white);border-top:12px solid var(--yellow)}
 .slide.active{display:grid}
+.slide.aside-layout{grid-template-columns:minmax(0,1.35fr) minmax(160px,.65fr);gap:clamp(24px,4vw,58px)}
 .slide.yellow{background:var(--yellow);border-top-color:var(--black)}
 .slide.black{background:var(--black);color:var(--white);border-top-color:var(--yellow)}
 .slide.cover{grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr);gap:clamp(24px,4vw,58px);background:linear-gradient(90deg,var(--yellow) 0 67%,var(--black) 67% 100%);border:0}
 .content{width:100%;max-width:1180px;margin:auto}
+.aside-layout .content{grid-column:1}
+.lesson-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;padding:20px;background:var(--black);color:var(--yellow);font-weight:900;text-align:center}
+.lesson-mark span{font-size:.76rem;letter-spacing:.1em}
+.lesson-mark b{font-size:clamp(2rem,4vw,4rem);line-height:1;color:var(--white)}
 .cover .content{max-width:950px}
 .cover-kicker,.slide-label{margin:0 0 12px;color:#444;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .black .slide-label{color:var(--yellow)}
@@ -44,11 +49,11 @@ h3{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:800}
 .cover-frame img{display:block;width:100%;height:clamp(180px,30vh,300px);object-fit:contain;background:#e8e8e2}
 .cover-frame figcaption{padding-top:10px;font-size:.72rem;font-weight:700;line-height:1.35}
 .year-mark{display:flex;align-items:center;justify-content:center;min-height:118px;margin-top:22px;background:var(--black);color:var(--yellow);font-size:clamp(2.5rem,5vw,4.6rem);font-weight:900;letter-spacing:-.08em}
-.numbered-task{display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;align-items:start;margin:20px 0 0}
+.numbered-task{margin:20px 0 0;padding:16px 18px;background:var(--white);border-left:8px solid var(--yellow)}
 .task-number{display:grid;place-items:center;min-height:58px;background:var(--yellow);color:var(--black);font-size:1.8rem;font-weight:900;letter-spacing:-.07em}
 .black .task-number{background:var(--yellow);color:var(--black)}
 .task-text{margin:0;font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:600;line-height:1.45}
-.task-meta{display:inline-block;margin-top:12px;padding:4px 10px;background:#f0f0eb;color:var(--black);font-size:.78rem;font-weight:800}
+.task-meta{display:inline-block;margin-top:12px;padding:4px 10px;background:var(--yellow-soft);color:var(--black);font-size:.78rem;font-weight:800}
 .yellow .task-meta{background:var(--black);color:var(--yellow)}
 .black .task-meta{background:var(--yellow);color:var(--black)}
 .action-link{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0 84px;padding:12px 18px;background:var(--yellow);color:var(--black);font-weight:900;text-decoration:none}
@@ -96,6 +101,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
  .deck{width:96vw}
  .slide{aspect-ratio:auto;height:calc(100dvh - 125px);min-height:0;padding:20px 18px}
  .slide.cover{grid-template-columns:minmax(0,1fr) 76px;gap:12px}
+ .slide.aside-layout{grid-template-columns:1fr}
+ .aside-layout .content{grid-column:1}
+ .lesson-mark{display:none}
  .cover-frame{width:76px;padding:5px;box-shadow:5px 5px 0 var(--black)}
  .cover-frame img{height:78px}
  .cover-frame figcaption{font-size:.42rem;padding-top:4px}
@@ -104,8 +112,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
  .image-frame{padding:8px;box-shadow:5px 5px 0 var(--yellow)}
  .image-frame img{height:min(27vh,220px)}
  .image-frame figcaption{font-size:.58rem}
- .task-number{min-height:48px}
- .numbered-task{grid-template-columns:48px 1fr;gap:12px;margin-top:12px}
+ .numbered-task{margin-top:12px;padding:12px}
  .task-text{font-size:1rem}
  .action-link{margin-left:60px}
  .method-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -142,11 +149,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
   </figure>
  </section>
 
- <section class="slide" aria-label="Aufgabe 1: Blooket">
+ <section class="slide aside-layout" aria-label="Aufgabe 1: Blooket">
   <div class="content">
-   <p class="slide-label">Wissen aktivieren</p>
+   
    <h2>Was ist aus dem Vormärz noch präsent?</h2>
-   <div class="numbered-task"><span class="task-number">1</span><div><p class="task-text">Wiederholt euer Wissen zur Märzrevolution mit Blooket. (EA. 5 Min.)</p><span class="task-meta">Spielcode steht an der Tafel</span></div></div>
+   <div class="numbered-task"><div><p class="task-text">1. Wiederholt euer Wissen zur Märzrevolution mit Blooket. (EA. 5 Min.)</p><span class="task-meta">Spielcode steht an der Tafel</span></div></div>
    <a class="action-link" href="https://play.blooket.com/play" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span>Blooket öffnen</a>
   </div>
   <aside class="lesson-mark" aria-hidden="true"><span>VORMÄRZ</span><b>→</b><span>REVOLUTION</span></aside>
@@ -154,7 +161,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
 
  <section class="slide yellow" aria-label="Aufgabe 2: Bild beschreiben">
   <div class="content">
-   <p class="slide-label">Stundenfrage</p>
+   
    <div class="image-layout">
     <figure class="image-frame">
      <img id="cartoonImage" src="wienmuseum-88465.jpg" alt="Karikatur von 1848: Der deutsche Michel gerät in Wut; im Bild sind unter anderem Metternich, Friedrich Hecker, Ludwig I. von Bayern und Lola Montez dargestellt." loading="eager">
@@ -162,20 +169,20 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
      <figcaption>„Wie der deutsche Michel in Wuth geräth“, 1848 · Kreidelithografie · Wien Museum, Inv.-Nr. 88465 · <a href="https://sammlung.wienmuseum.at/objekt/14348-wie-der-deutsche-michel-in-wuth-geraeth-karikatur-auf-die-revolution-1848-unter-den-dargestellten-metternich-friedrich-hecker-ludwig-i-von-bayern-und-lola-montez/" target="_blank" rel="noopener">CC0 · Objektdatensatz</a></figcaption>
     </figure>
     <div>
-     <p class="cover-kicker">Leitfrage</p>
+     
      <p class="lesson-question">Wie beurteilt die Karikatur die Revolution von 1848?</p>
-     <div class="numbered-task"><span class="task-number">2</span><p class="task-text">Beschreibt zunächst nur, was ihr seht. Achtet auf Bildaufbau, Figuren, Gesten und Text. (EA. 3 Min.)</p></div>
+     <div class="numbered-task"><p class="task-text">2. Beschreibe zunächst nur, was du siehst. Achtet auf Bildaufbau, Figuren, Gesten und Text. (EA. 3 Min.)</p></div>
      <p class="caption-box">Erst beobachten, dann deuten: Welche erste Frage wirft das Bild bei euch auf?</p>
     </div>
    </div>
   </div>
  </section>
 
- <section class="slide" aria-label="Aufgabe 3: Beobachtungen austauschen">
+ <section class="slide aside-layout" aria-label="Aufgabe 3: Beobachtungen austauschen">
   <div class="content">
-   <p class="slide-label">Gemeinsame Bildfrage</p>
+   
    <h2>Von der Beobachtung zur Frage</h2>
-   <div class="numbered-task"><span class="task-number">3</span><p class="task-text">Tauscht eure Beobachtungen aus. Einigt euch auf zwei auffällige Bilddetails und formuliert, was ihr über die Haltung des Zeichners herausfinden müsst. (PA. 4 Min.)</p></div>
+   <div class="numbered-task"><p class="task-text">3. Tauscht eure Beobachtungen aus. Einigt euch auf zwei auffällige Bilddetails und formuliert, was ihr über die Haltung des Zeichners herausfinden müsst. (PA. 4 Min.)</p></div>
    <div class="work-grid">
     <div class="work-card"><strong>Was erkennen wir?</strong><span>Figuren, Gegenstände, Gesten, Text</span></div>
     <div class="work-card"><strong>Was müssen wir klären?</strong><span>Bedeutung, historischer Zusammenhang, Aussage</span></div>
@@ -187,9 +194,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
 
  <section class="slide black" aria-label="Methodenblatt">
   <div class="content">
-   <p class="slide-label">Arbeit mit dem Methodenblatt</p>
+   
    <h2>Wie gehen wir bei einer Karikatur vor?</h2>
-   <div class="numbered-task"><span class="task-number">4</span><p class="task-text">Ordnet die Schritte mithilfe des Methodenblatts. Klärt, wann ein Urteil hinzukommt. (PA. 5 Min.)</p></div>
+   <div class="numbered-task"><p class="task-text">4. Ordne die Schritte mithilfe des Methodenblatts. Klärt, wann ein Urteil hinzukommt. (PA. 5 Min.)</p></div>
    <div class="method-grid">
     <div class="method-card"><b>01</b><h3>Formal erschließen</h3><p>Titel · Autor · Quellenart · Thema · Jahr und Ort</p></div>
     <div class="method-card"><b>02</b><h3>Beschreiben</h3><p>Vom Allgemeinen zum Besonderen: Aufbau, Figuren, Text, Details</p></div>
@@ -202,9 +209,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
 
  <section class="slide" aria-label="Aufgabe 5: Karikatur untersuchen">
   <div class="content">
-   <p class="slide-label">Karikatur untersuchen</p>
+   
    <h2>Welche Aussage steckt im Bild?</h2>
-   <div class="numbered-task"><span class="task-number">5</span><p class="task-text">Untersucht die Karikatur zu zweit mithilfe des Methodenblatts. Belegt eure Deutung mit mindestens zwei sichtbaren Einzelheiten. (PA. 17 Min.)</p></div>
+   <div class="numbered-task"><p class="task-text">5. Untersucht die Karikatur zu zweit mithilfe des Methodenblatts. Belegt eure Deutung mit mindestens zwei sichtbaren Einzelheiten. (PA. 17 Min.)</p></div>
    <div class="work-grid">
     <div class="work-card"><strong>Formale Erschließung</strong><span>Titel, Autor/Verlag, Quellenart, Thema, Erscheinungsjahr und -Ort</span></div>
     <div class="work-card"><strong>Beschreibung</strong><span>Vom Bildzentrum über Vorder- und Hintergrund bis zu Texten, Gesten und Symbolen</span></div>
@@ -217,9 +224,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
 
  <section class="slide yellow" aria-label="Aufgabe 6: Deutung vergleichen">
   <div class="content">
-   <p class="slide-label">Deutung mit Belegen sichern</p>
+   
    <h2>Welche Lesart ist am besten belegt?</h2>
-   <div class="numbered-task"><span class="task-number">6</span><p class="task-text">Stellt eure Kernaussage vor. Nennt zwei Bilddetails und erklärt, wie sie eure Deutung stützen. (UG. 7 Min.)</p></div>
+   <div class="numbered-task"><p class="task-text">6. Stellt eure Kernaussage vor. Nennt zwei Bilddetails und erklärt, wie sie eure Deutung stützen. (UG. 7 Min.)</p></div>
    <div class="work-grid">
     <div class="work-card"><strong>Behauptung</strong><span>Die Karikatur stellt … dar.</span></div>
     <div class="work-card"><strong>Beleg und Erklärung</strong><span>Das erkennt man an … . Dieses Detail bedeutet … .</span></div>
@@ -230,9 +237,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #e8ad00;outline-offset:3p
 
  <section class="slide black" aria-label="Aufgabe 7: Urteil formulieren">
   <div class="content">
-   <p class="slide-label">Abschließendes Urteil</p>
+   
    <h2>Wie beurteilst du die Darstellung?</h2>
-   <div class="numbered-task"><span class="task-number">7</span><p class="task-text">Beurteile aus der Perspektive eines Zeitgenossen, ob die Karikatur die Ereignisse angemessen wiedergibt. Begründe dein Sachurteil mit einem Bilddetail. (EA. 4 Min.)</p></div>
+   <div class="numbered-task"><p class="task-text">7. Beurteile aus der Perspektive eines Zeitgenossen, ob die Karikatur die Ereignisse angemessen wiedergibt. Begründe dein Sachurteil mit einem Bilddetail. (EA. 4 Min.)</p></div>
    <div class="work-grid">
     <div class="work-card"><strong>Urteil</strong><span>Die Darstellung ist angemessen / einseitig, weil …</span></div>
     <div class="work-card"><strong>Begründung</strong><span>Im Bild wird … gezeigt. Im historischen Zusammenhang bedeutet das …</span></div>
