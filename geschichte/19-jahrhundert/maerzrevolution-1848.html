@@ -17,9 +17,9 @@ main{flex:1;display:grid;place-items:center;padding:10px 16px}
 .slide{display:none;position:relative;aspect-ratio:16/9;overflow:auto;background:var(--ivory);color:var(--olive);padding:clamp(28px,5vw,72px);align-items:center}
 .slide.active{display:flex}
 .slide.olive{background:var(--olive);color:var(--white)}
-.slide.cover{justify-content:center;text-align:center;background:#111 url("https://sammlung.wienmuseum.at/images/objects/14348/1945158_full.jpg") center 48%/cover no-repeat;color:#fff}
-.slide.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a08d9,#090a08a6 52%,#090a087d)}
-.cover-content{position:relative;z-index:1;width:min(1250px,100%);margin:auto}
+.slide.cover{justify-content:center;text-align:center;background:#111;color:#fff}
+.slide.cover:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.70),rgba(0,0,0,.40) 52%,rgba(0,0,0,.50))}\n.cover-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:grayscale(1);opacity:.54}
+.cover-content{position:relative;z-index:2;width:min(1250px,100%);margin:auto}
 .content{width:min(1500px,100%);margin:auto;position:relative;z-index:1}
 .topline{position:absolute;top:7%;left:6%;right:6%;height:1px;background:#ffffffa8}
 .bottomline{position:absolute;bottom:7%;left:6%;right:6%;height:1px;background:#ffffffa8}
@@ -82,7 +82,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offse
 <header><a href="../../">VERTRETUNGSSTUNDEN</a><span>Geschichte · Klasse 8</span></header>
 <main><div class="deck">
 <section class="slide cover active">
- <div class="topline"></div><div class="bottomline"></div><div class="sage-mark" aria-hidden="true"></div>
+ <img class="cover-photo" src="https://sammlung.wienmuseum.at/images/objects/14348/1945158_full.jpg" alt="" referrerpolicy="no-referrer"><div class="topline"></div><div class="bottomline"></div><div class="sage-mark" aria-hidden="true"></div>
  <div class="cover-content">
   <p class="kicker">Geschichte · Märzrevolution 1848</p>
   <h1>Der deutsche Michel<br>in Wuth</h1>
@@ -105,7 +105,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offse
   <p class="kicker">Karikatur · 1848 · erster Blick · 3 Minuten</p>
   <div class="source-layout">
    <figure>
-    <img src="https://sammlung.wienmuseum.at/images/objects/14348/1945158_full.jpg" alt="Karikatur von 1848: Der deutsche Michel gerät in Wut; im Bild sind unter anderem Metternich, Friedrich Hecker, Ludwig I. von Bayern und Lola Montez dargestellt.">
+    <img src="https://sammlung.wienmuseum.at/images/objects/14348/1945158_full.jpg" alt="Karikatur von 1848: Der deutsche Michel gerät in Wut; im Bild sind unter anderem Metternich, Friedrich Hecker, Ludwig I. von Bayern und Lola Montez dargestellt." referrerpolicy="no-referrer" loading="eager">
     <figcaption>„Wie der deutsche Michel in Wuth geräth“, 1848 · Kreidelithografie · Druck und Verlag: Eduard Gustav May, Frankfurt am Main · Wien Museum, Inv.-Nr. 88465 · <a href="https://sammlung.wienmuseum.at/objekt/14348-wie-der-deutsche-michel-in-wuth-geraeth-karikatur-auf-die-revolution-1848-unter-den-dargestellten-metternich-friedrich-hecker-ludwig-i-von-bayern-und-lola-montez/" target="_blank" rel="noopener">CC0 · Objektdatensatz</a></figcaption>
    </figure>
    <div>
