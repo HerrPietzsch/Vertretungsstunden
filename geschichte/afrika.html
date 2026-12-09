@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--rust:#8d4b3b;--rust-dark:#71382e;--paper:#f4e8d5;--cream:#fffaf1;--ink:#30231d;--muted:#735f52;--olive:#75834e;--sand:#d6bd91;--gold:#c89e5b;font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:#593229;font-size:18px}
+:root{--rust:#8d4b3b;--rust-dark:#71382e;--paper:#f4e8d5;--cream:#fffaf1;--ink:#30231d;--muted:#735f52;--olive:#75834e;--sand:#d6bd91;--gold:#c89e5b;font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:#593229;font-size:20px}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{display:flex;flex-direction:column;background:#593229;color:var(--ink)}
@@ -28,81 +28,81 @@ main{flex:1;min-height:0;display:grid;place-items:center;padding:8px 14px;backgr
 .slide{display:none;position:relative;aspect-ratio:16/9;overflow:hidden;padding:clamp(23px,3vw,46px);background-color:var(--rust);background-image:radial-gradient(circle at 15% 23%,#f0c98e38 0 1px,transparent 2px),radial-gradient(circle at 82% 72%,#381f1a30 0 1px,transparent 2px),repeating-linear-gradient(175deg,transparent 0 11px,#5d30271c 11px 12px);border-top:9px solid var(--sand)}
 .slide.active{display:grid}
 .slide:before{content:"";position:absolute;z-index:2;right:9%;top:12px;width:108px;height:24px;background:#ead9b7d9;transform:rotate(3deg);box-shadow:0 2px 4px #30231d20}
-.slide:after{content:"AFRIKA · 01";position:absolute;z-index:2;right:18px;bottom:15px;padding:7px 10px;border:2px solid #efdcb5b0;border-radius:50%;color:#fff3dc;font:700 .62rem Montserrat,sans-serif;letter-spacing:.1em;transform:rotate(-9deg);opacity:.85}
+.slide:after{content:"AFRIKA · 01";position:absolute;z-index:2;right:18px;bottom:15px;padding:7px 10px;border:2px solid #efdcb5b0;border-radius:50%;color:#fff3dc;font:700 .72rem Montserrat,sans-serif;letter-spacing:.1em;transform:rotate(-9deg);opacity:.85}
 .slide.dark{background-color:#713b30;border-top-color:var(--olive);color:var(--ink)}
 .slide.gold{background-color:#a95f47;border-top-color:var(--sand)}
 .content{position:relative;width:100%;max-width:1280px;margin:auto;padding:clamp(20px,3vw,40px);background:var(--cream);border:1px solid #dfcfb4;box-shadow:0 12px 24px #29171255,4px 5px 0 #d9c5a5;isolation:isolate}
 .content:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(0deg,transparent 0 23px,#6d58420a 23px 24px);pointer-events:none}
 .content:after{content:"";position:absolute;z-index:-1;left:2%;right:2%;bottom:-7px;height:12px;background:var(--cream);clip-path:polygon(0 0,7% 42%,15% 8%,23% 60%,31% 9%,42% 52%,53% 0,63% 50%,72% 5%,83% 55%,92% 10%,100% 0,100% 75%,0 75%);pointer-events:none}
-.eyebrow{display:block;margin:0 0 8px;color:var(--rust-dark);font-size:.7rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{display:block;margin:0 0 8px;color:var(--rust-dark);font-size:.84rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
 .dark .eyebrow{color:var(--rust-dark)}
 h1,h2,h3,p{margin-top:0}
 h1,h2,h3{line-height:1.04;letter-spacing:-.025em}
-h1{margin-bottom:13px;font:700 clamp(2.5rem,5vw,5.3rem)/.98 Caveat,Kalam,cursive;color:var(--rust-dark)}
-h2{margin-bottom:15px;font:700 clamp(1.9rem,3.8vw,3.7rem)/1.02 Kalam,Montserrat,sans-serif;color:var(--ink)}
-h3{margin-bottom:8px;font:700 clamp(1.1rem,1.8vw,1.55rem)/1.08 Kalam,Montserrat,sans-serif}
-.lead{max-width:850px;margin:12px 0 0;font-size:clamp(1rem,1.75vw,1.45rem);line-height:1.45}
-.big-question{max-width:1100px;margin:15px 0;padding:16px 20px;background:#f0e2cc;border-left:8px solid var(--rust);font-size:clamp(1.2rem,2.1vw,1.8rem);font-weight:850;line-height:1.32}
+h1{margin-bottom:13px;font:700 clamp(3rem,5.6vw,6rem)/.98 Caveat,Kalam,cursive;color:var(--rust-dark)}
+h2{margin-bottom:15px;font:700 clamp(2.25rem,4.2vw,4.15rem)/1.02 Kalam,Montserrat,sans-serif;color:var(--ink)}
+h3{margin-bottom:8px;font:700 clamp(1.3rem,2vw,1.8rem)/1.08 Kalam,Montserrat,sans-serif}
+.lead{max-width:850px;margin:12px 0 0;font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.45}
+.big-question{max-width:1100px;margin:15px 0;padding:16px 20px;background:#f0e2cc;border-left:8px solid var(--rust);font-size:clamp(1.45rem,2.35vw,2rem);font-weight:850;line-height:1.32}
 .dark .big-question{background:#f0e2cc;color:var(--ink);border-color:var(--olive)}
 .deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .goal-card{min-height:140px;padding:16px 18px;background:#fffdf7;border:1px solid #e1d3bb;border-top:6px solid var(--rust);box-shadow:3px 4px 0 #9c7d5730}
 .goal-card:nth-child(2){border-color:var(--olive)}.goal-card:nth-child(3){border-color:var(--gold)}
 .goal-card h3{margin-bottom:7px;color:var(--rust-dark)}
-.goal-card p{margin:0;font-size:clamp(.8rem,1.2vw,1rem);line-height:1.44}
+.goal-card p{margin:0;font-size:clamp(.95rem,1.35vw,1.12rem);line-height:1.44}
 .task-card{position:relative;margin-top:15px;padding:16px 20px;background:#fffdf7;border:1px solid #e2d4bd;border-left:8px solid var(--rust);box-shadow:3px 4px 0 #9c7d5730}
 .task-card:before{content:"";position:absolute;right:12px;top:-7px;width:68px;height:14px;background:#d6bd91c9;transform:rotate(4deg)}
-.task-text{margin:0;font-size:clamp(1.1rem,2vw,1.65rem);font-weight:650;line-height:1.4}
+.task-text{margin:0;font-size:clamp(1.28rem,2.2vw,1.9rem);font-weight:650;line-height:1.4}
 .task-text strong{font-weight:900;color:var(--rust-dark)}
-.task-hint{margin:13px 0 0;padding:12px 15px;background:#edf0e3;border-left:6px solid var(--olive);font-size:clamp(.84rem,1.32vw,1rem);font-weight:650;line-height:1.44}
+.task-hint{margin:13px 0 0;padding:12px 15px;background:#edf0e3;border-left:6px solid var(--olive);font-size:clamp(1rem,1.5vw,1.15rem);font-weight:650;line-height:1.44}
 .note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.note{position:relative;padding:13px 15px;background:#f4e8d5;border:1px solid #ded0b8;border-bottom:4px solid var(--olive);font-size:.9rem;line-height:1.4}
-.note strong{display:block;margin-bottom:4px;color:var(--rust-dark);font:700 1rem Kalam,Montserrat,sans-serif}
-.summary-line{margin-top:16px;padding:16px 20px;background:#783d32;color:#fff9ed;font-size:clamp(1.1rem,1.9vw,1.6rem);font-weight:700;line-height:1.42}
+.note{position:relative;padding:13px 15px;background:#f4e8d5;border:1px solid #ded0b8;border-bottom:4px solid var(--olive);font-size:1rem;line-height:1.45}
+.note strong{display:block;margin-bottom:4px;color:var(--rust-dark);font:700 1.1rem Kalam,Montserrat,sans-serif}
+.summary-line{margin-top:16px;padding:16px 20px;background:#783d32;color:#fff9ed;font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:700;line-height:1.42}
 .summary-line b{color:#e9cf9d}
 .quiz-layout{display:grid;grid-template-columns:minmax(255px,.75fr) minmax(0,1.5fr);gap:18px;align-items:stretch}
 .quiz-left,.quiz-right{min-width:0;padding:15px;background:#fffaf1;border:1px solid #dfceb2;box-shadow:4px 6px 0 #80513a32}
 .quiz-left{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.timer{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:8px 11px;background:#713b30;color:#fff9ed;font-size:.76rem;font-weight:900;letter-spacing:.06em}
-.timer output{font:700 1.5rem Kalam,Montserrat,sans-serif;color:#f0d7a7;font-variant-numeric:tabular-nums}
+.timer{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:8px 11px;background:#713b30;color:#fff9ed;font-size:.86rem;font-weight:900;letter-spacing:.06em}
+.timer output{font:700 1.7rem Kalam,Montserrat,sans-serif;color:#f0d7a7;font-variant-numeric:tabular-nums}
 .wheel-wrap{position:relative;width:min(100%,280px);margin:2px auto}
 .wheel-pointer{position:absolute;z-index:2;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:27px solid var(--rust-dark)}
 #wheel{display:block;width:100%;height:auto;border-radius:50%;border:5px solid var(--rust-dark);transition:transform 2s cubic-bezier(.12,.72,.08,1);box-shadow:0 5px 12px #29171230}
-.wheel-result{min-height:28px;margin:3px 0;text-align:center;font-size:.78rem;font-weight:850;color:var(--rust-dark)}
+.wheel-result{min-height:28px;margin:3px 0;text-align:center;font-size:.9rem;font-weight:850;color:var(--rust-dark)}
 .wheel-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
-.wheel-actions button{border:1px solid #b2875c;border-radius:2px;padding:8px 11px;background:#d8c194;color:#30231d;font-size:.68rem;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 #59322920}
+.wheel-actions button{border:1px solid #b2875c;border-radius:2px;padding:9px 12px;background:#d8c194;color:#30231d;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 #59322920}
 .wheel-actions button.secondary{background:#f2e7d2}
-.quiz-instructions{margin:8px 0 0;font-size:.68rem;line-height:1.38;text-align:center;color:#6b584d}
+.quiz-instructions{margin:8px 0 0;font-size:.82rem;line-height:1.42;text-align:center;color:#6b584d}
 .game-status{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
-.player-card{padding:9px 11px;background:#edf0e3;border-left:5px solid var(--olive);font-size:.7rem;font-weight:800}
+.player-card{padding:9px 11px;background:#edf0e3;border-left:5px solid var(--olive);font-size:.82rem;font-weight:800}
 .player-card.challenger{background:#f5ead8;border-color:var(--gold)}
-.player-card span{display:block;margin-top:3px;font-size:.98rem}
-.front-status{margin:0 0 9px;padding:9px 11px;background:#713b30;color:#fff9ed;font-size:.72rem;font-weight:800}
+.player-card span{display:block;margin-top:3px;font-size:1.05rem}
+.front-status{margin:0 0 9px;padding:9px 11px;background:#713b30;color:#fff9ed;font-size:.82rem;font-weight:800}
 .question-card{margin:0;padding:11px 13px;background:#f0e2cc;border-left:6px solid var(--rust)}
-.question-card h3{margin-bottom:0;font-size:clamp(.95rem,1.5vw,1.25rem);line-height:1.32;letter-spacing:0}
-.big-q-button{margin-top:7px;border:1px solid #aa7a56;padding:7px 10px;background:#d7c096;color:#30231d;font-size:.65rem;font-weight:900;cursor:pointer}
+.question-card h3{margin-bottom:0;font-size:clamp(1.1rem,1.8vw,1.5rem);line-height:1.32;letter-spacing:0}
+.big-q-button{margin-top:7px;border:1px solid #aa7a56;padding:7px 10px;background:#d7c096;color:#30231d;font-size:.78rem;font-weight:900;cursor:pointer}
 .answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
-.answer-grid button{min-height:42px;padding:7px 10px;border:1px solid #d5c4a8;background:#fffdf7;color:#33251f;text-align:left;font-size:.68rem;font-weight:750;cursor:pointer}
+.answer-grid button{min-height:42px;padding:7px 10px;border:1px solid #d5c4a8;background:#fffdf7;color:#33251f;text-align:left;font-size:clamp(.82rem,1.05vw,1rem);font-weight:750;cursor:pointer}
 .answer-grid button:hover:not(:disabled){border-color:var(--rust);background:#f4ead8}
 .answer-grid button:disabled{opacity:.55;cursor:default}
 .answer-grid button.correct{border-color:var(--olive);background:#edf1df}
 .answer-grid button.incorrect{border-color:#a34f36;background:#f7e4dc}
 .buzzer-row{display:flex;gap:8px;margin-top:6px}
-.buzzer-row button,.next-round,.reset-game{flex:1;min-height:36px;border:1px solid #674137;border-radius:2px;padding:7px 9px;background:#793e33;color:#fff8ec;font-size:.66rem;font-weight:900;cursor:pointer}
+.buzzer-row button,.next-round,.reset-game{flex:1;min-height:36px;border:1px solid #674137;border-radius:2px;padding:7px 9px;background:#793e33;color:#fff8ec;font-size:.78rem;font-weight:900;cursor:pointer}
 .buzzer-row button:disabled{opacity:.42}
 .next-round{background:var(--olive);border-color:#5c6840;color:#fff}
-.game-feedback{min-height:32px;margin:7px 0 0;padding:7px 9px;background:#f2e8d7;color:#493a30;font-size:.68rem;font-weight:750;line-height:1.35}
+.game-feedback{min-height:32px;margin:7px 0 0;padding:7px 9px;background:#f2e8d7;color:#493a30;font-size:.82rem;font-weight:750;line-height:1.4}
 .game-buttons{display:flex;gap:7px;margin-top:6px}
 .game-buttons button{flex:1}
 .game-map{width:90px;height:108px;position:absolute;right:13px;top:10px;opacity:.5}
 .quiz-title-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .quiz-title-row h2{margin-bottom:3px;font-size:clamp(1.55rem,2.5vw,2.5rem)}
 .quiz-title-row .eyebrow{margin-bottom:5px}
-.page-note{font-size:.68rem;color:#6f5c50;margin:0}
+.page-note{font-size:.82rem;color:#6f5c50;margin:0}
 .compact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px}
 .compact-list article{padding:13px 15px;background:#fffdf7;border:1px solid #e0d1b8;border-left:6px solid var(--rust);box-shadow:2px 3px 0 #9c7d5720}
 .compact-list article:nth-child(2n){border-left-color:var(--olive)}
-.compact-list h3{margin-bottom:5px;font-size:.98rem;color:#6f382d}
-.compact-list p{margin:0;font-size:.8rem;line-height:1.4}
+.compact-list h3{margin-bottom:5px;font-size:1.12rem;color:#6f382d}
+.compact-list p{margin:0;font-size:.98rem;line-height:1.45}
 .modal{width:min(680px,92vw);max-width:92vw;border:1px solid #b69268;padding:0;background:var(--cream);color:var(--ink);box-shadow:0 20px 70px #0008}
 .modal::backdrop{background:#2b1612bd}
 .modal-inner{padding:21px}
@@ -112,7 +112,7 @@ h3{margin-bottom:8px;font:700 clamp(1.1rem,1.8vw,1.55rem)/1.08 Kalam,Montserrat,
 .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:11px}
 .modal-actions button{border:1px solid #76503d;border-radius:2px;padding:9px 13px;background:#783d32;color:#fff9ed;font-weight:850;cursor:pointer}
 .modal-actions button.primary{background:var(--olive);border-color:#58633f}
-.question-dialog{width:min(96vw,1500px);max-width:96vw;height:min(90dvh,860px);max-height:90dvh;padding:14px;background:#9a5945;border:1px solid var(--sand);box-shadow:0 20px 70px #0009}
+.triangle-dialog{width:min(94vw,1500px);max-width:94vw;height:min(92dvh,930px);max-height:92dvh;padding:14px;background:#fffaf1;border:8px solid #d6bd91;box-shadow:0 20px 70px #0009}.triangle-dialog::backdrop{background:#261713d9}.triangle-inner{height:100%;display:flex;flex-direction:column;align-items:center;gap:8px}.triangle-toolbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}.triangle-toolbar h2{margin:0;font:700 clamp(1.4rem,2.4vw,2.3rem) Kalam,Montserrat,sans-serif}.triangle-toolbar button{border:1px solid #73503b;padding:8px 13px;background:#ead9b7;color:#30231d;font-size:.9rem;font-weight:900;cursor:pointer}.triangle-image{display:block;flex:1;min-height:0;max-width:100%;width:auto;height:auto;object-fit:contain}.triangle-caption{margin:0;font-size:.78rem;color:#665448;text-align:center}.triangle-caption a{color:#71382e;font-weight:800}.question-dialog{width:min(96vw,1500px);max-width:96vw;height:min(90dvh,860px);max-height:90dvh;padding:14px;background:#9a5945;border:1px solid var(--sand);box-shadow:0 20px 70px #0009}
 .question-dialog::backdrop{background:#261713c9}
 .question-dialog iframe{display:block;width:100%;height:calc(100% - 44px);border:0;background:var(--rust)}
 .question-dialog-toolbar{display:flex;justify-content:flex-end;gap:9px;margin-bottom:9px}
@@ -225,6 +225,7 @@ h3{margin-bottom:8px;font:700 clamp(1.1rem,1.8vw,1.55rem)/1.08 Kalam,Montserrat,
   <span class="eyebrow">Lehrbuchseite 43 · Partnerarbeit</span>
   <h2>Wie funktionierte der Dreieckshandel?</h2>
   <div class="task-card"><p class="task-text">3. Zeichnet den Dreieckshandel mit den Stationen Europa, Westafrika und Amerika. Ergänzt die Warenströme und den Weg der verschleppten Menschen. Beschreibt mithilfe der Tabelle den Zeitraum mit den höchsten Exportzahlen. Notiert einen Beleg für Zwang oder Ausbeutung aus dem Text. (PA. 10 Min.)</p></div>
+  <button class="minor-button" id="openTriangleMap" type="button" style="margin-top:10px">Schaubild bei Bedarf öffnen</button>
   <div class="compact-list"><article><h3>Europa → Westafrika</h3><p>Tauschgüter werden nach Afrika gebracht.</p></article><article><h3>Westafrika → Amerika</h3><p>Menschen werden gewaltsam verschleppt und zur Arbeit gezwungen.</p></article><article><h3>Amerika → Europa</h3><p>Plantagenprodukte wie Zucker und Tabak werden verschifft.</p></article><article><h3>Zahlen einordnen</h3><p>Welche Tabellenzeile zeigt den Höchstwert? Was sagt die Zahl – und was lässt sie über das Leid der Betroffenen offen?</p></article></div>
  </div>
 </section>
@@ -256,6 +257,7 @@ h3{margin-bottom:8px;font:700 clamp(1.1rem,1.8vw,1.55rem)/1.08 Kalam,Montserrat,
 </div></main>
 <footer class="controls" aria-label="Foliensteuerung"><button class="nav-button" id="prev" type="button" disabled>← Zurück</button><span class="counter" id="counter" aria-live="polite">1 / 7</span><button class="nav-button" id="next" type="button">Weiter →</button></footer>
 
+<dialog class="triangle-dialog" id="triangleDialog" aria-labelledby="triangleTitle"><div class="triangle-inner"><div class="triangle-toolbar"><h2 id="triangleTitle">Atlantischer Dreieckshandel</h2><button type="button" id="closeTriangleMap">Zurück zur Aufgabe</button></div><img class="triangle-image" src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Atlantischer_Dreieckshandel.png" alt="Schematische Darstellung des Dreieckshandels zwischen Afrika, Amerika und Europa"><p class="triangle-caption">Darstellung: „Atlantischer Dreieckshandel“, SiMon (2018), Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Atlantischer_Dreieckshandel.png" target="_blank" rel="noopener">Quelle ansehen</a></p></div></dialog>
 <dialog class="question-dialog" id="questionDialog" aria-label="Afrika-Topografiequiz – Fragen groß anzeigen"><div class="question-dialog-toolbar"><a href="afrika-topografie-fragen.html?sync=1" target="_blank" rel="noopener">Fragen-Präsi separat öffnen ↗</a><button type="button" id="closeQuestionDeck">Zurück zum Duell</button></div><iframe id="questionFrame" src="afrika-topografie-fragen.html?sync=1&amp;embed=1" title="Aktuelle Quizfrage"></iframe></dialog>
 <dialog class="modal" id="rosterDialog" aria-labelledby="rosterTitle"><div class="modal-inner"><h2 id="rosterTitle">Namenliste für das Glücksrad</h2><p>Trage Vornamen ein, jeweils einen pro Zeile. Die Liste wird nur im lokalen Browser gespeichert und nicht an die Website übertragen.</p><textarea class="roster-input" id="rosterInput" placeholder="Mia&#10;Noah&#10;…"></textarea><div class="modal-actions"><button type="button" id="cancelRoster">Abbrechen</button><button type="button" class="primary" id="saveRoster">Namen speichern</button></div></div></dialog>
 
@@ -368,6 +370,7 @@ h3{margin-bottom:8px;font:700 clamp(1.1rem,1.8vw,1.55rem)/1.08 Kalam,Montserrat,
  newPair.addEventListener('click',async()=>{let pool=roster.filter(n=>!game.used.has(n));if(pool.length<2){game.used=new Set();pool=[...roster]}const a=await spinPick(pool);game.used.add(a);const b=await spinPick(pool.filter(n=>n!==a));game.used.add(b);game.a=a;game.b=b;game.leader='';updatePlayers();setQuestion()});
  drawWheel(roster);
  document.getElementById('showBufferAnswers').addEventListener('click',e=>{const box=document.getElementById('bufferAnswers');box.hidden=!box.hidden;e.currentTarget.textContent=box.hidden?'Lösung einblenden':'Lösung ausblenden'});
+ const triangleDialog=document.getElementById('triangleDialog');document.getElementById('openTriangleMap').addEventListener('click',()=>triangleDialog.showModal());document.getElementById('closeTriangleMap').addEventListener('click',()=>triangleDialog.close());triangleDialog.addEventListener('click',e=>{if(e.target===triangleDialog)triangleDialog.close()});
  const questionDialog=document.getElementById('questionDialog');document.getElementById('openQuestionDeck').addEventListener('click',()=>questionDialog.showModal());document.getElementById('closeQuestionDeck').addEventListener('click',()=>questionDialog.close());questionDialog.addEventListener('click',e=>{if(e.target===questionDialog)questionDialog.close()});
 })();
 </script>
