@@ -280,7 +280,7 @@ h3{margin-bottom:9px;font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:850}
  const feedback=document.getElementById('gameFeedback'),buzzA=document.getElementById('buzzA'),buzzB=document.getElementById('buzzB');
  const nextRound=document.getElementById('nextRound'),newPair=document.getElementById('newPair');
  const palette=['#acc649','#f0b957','#5c6e77','#d7e0b0','#d99c44','#87989c','#c9d6d5','#e7c776'];
- let game={a:'',b:'',leader:'',responder:'',wrong:[],question:null,used:new Set(),scores:{},started:false,ended:false,remaining:600,interval:null,qIndex:0};
+ let game={a:'',b:'',leader:'',responder:'',wrong:[],question:null,used:new Set(),scores:{},started:false,ended:false,remaining:600,interval:null};let questionBag=[];
  function drawWheel(names){
   const w=canvas.width,h=canvas.height,r=198,cx=w/2,cy=h/2;ctx.clearRect(0,0,w,h);
   if(!names.length){ctx.fillStyle='#e7ecee';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#384b53';ctx.font='700 18px Montserrat,Arial';ctx.textAlign='center';ctx.fillText('Namenliste',cx,cy);return}
@@ -299,7 +299,7 @@ h3{margin-bottom:9px;font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:850}
  document.getElementById('editRoster').addEventListener('click',()=>{rosterInput.value=roster.join('\n');rosterDialog.showModal()});
  document.getElementById('cancelRoster').addEventListener('click',()=>rosterDialog.close());
  document.getElementById('saveRoster').addEventListener('click',()=>{roster=[...new Set(rosterInput.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];localStorage.setItem('afrikaQuizRoster',JSON.stringify(roster));drawWheel(roster);wheelResult.textContent=roster.length+' Namen bereit';rosterDialog.close()});
- const shuffledQuestion=()=>{game.qIndex=(game.qIndex+1)%questions.length;return questions[(game.qIndex+Math.floor(Math.random()*questions.length))%questions.length]};
+ const shuffledQuestion=()=>{if(!questionBag.length)questionBag=questions.map((_,i)=>i).sort(()=>Math.random()-.5);return questions[questionBag.pop()]};
  function updatePlayers(){playerA.textContent=game.a||'—';playerB.textContent=game.b||'—';frontStatus.textContent=game.leader?('Vorne: '+game.leader+' · richtige Antworten: '+(game.scores[game.leader]||0)):'Noch niemand ist vorne.'}
  function setQuestion(){
   game.question=shuffledQuestion();game.responder='';game.wrong=[];
@@ -316,7 +316,7 @@ h3{margin-bottom:9px;font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:850}
  }
  function endGame(){
   clearInterval(game.interval);game.ended=true;game.started=false;timerOut.textContent='00:00';
-  const winner=game.leader||[game.a,game.b].sort((x,y)=>(game.scores[y]||0)-(game.scores[x]||0))[0];
+  let winner=game.leader;if(!winner){const scoreMax=Math.max(game.scores[game.a]||0,game.scores[game.b]||0);if(scoreMax>0)winner=[game.a,game.b].find(n=>(game.scores[n]||0)===scoreMax)}
   frontStatus.textContent=winner?'ZEIT ABGELAUFEN · '+winner+' gewinnt!':'Zeit abgelaufen · Das Duell endet unentschieden.';
   feedback.textContent='Das Topografiequiz ist beendet. Wechselt zur nächsten Folie.';
   buzzA.disabled=true;buzzB.disabled=true;[...answerGrid.children].forEach(b=>b.disabled=true);
@@ -327,7 +327,7 @@ h3{margin-bottom:9px;font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:850}
   game.started=false;game.ended=false;game.used=new Set();game.leader='';game.scores={};
   const firstPool=[...roster],a=await spinPick(firstPool);game.used.add(a);
   const b=await spinPick(firstPool.filter(n=>n!==a));game.used.add(b);
-  game.a=a;game.b=b;updatePlayers();setQuestion();startClock();
+  game.a=a;game.b=b;updatePlayers();startClock();setQuestion();
   feedback.textContent='10 Minuten laufen! Wer zuerst richtig antwortet, bleibt vorne.';
  }
  document.getElementById('startDuel').addEventListener('click',startDuel);
