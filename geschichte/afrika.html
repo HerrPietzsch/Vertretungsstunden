@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5c6e77">
+<meta name="description" content="Vertretungsstunde Geschichte: frühe Kulturen Afrikas und transatlantischer Sklavenhandel.">
+<title>Afrika: Geschichte entdecken · Vertretungsstunden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--slate:#384b53;--slate2:#5c6e77;--lime:#acc649;--amber:#f0b957;--paper:#f8f8f4;--ink:#243238;--white:#fff;font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:#26363d;font-size:18px}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;background:#26363d;color:var(--ink)}
+button{font:inherit}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.topbar{height:58px;flex:none;display:flex;align-items:center;gap:12px;padding:7px 22px;background:#fff;border-bottom:6px solid var(--lime)}
+.brand{font-weight:900;letter-spacing:.04em;text-decoration:none;color:var(--slate)}
+.brand span{color:#8eaa25}
+.topbar-spacer{flex:1}
+.topbar-note{font-size:.75rem;font-weight:800;color:#52636a}
+.present-button,.nav-button,.minor-button{border:0;border-radius:3px;background:var(--amber);color:#29383e;padding:9px 13px;font-size:.75rem;font-weight:900;cursor:pointer}
+.present-button:hover,.nav-button:hover:not(:disabled),.minor-button:hover{filter:brightness(1.05)}
+main{flex:1;min-height:0;display:grid;place-items:center;padding:8px 14px}
+.deck{width:min(1500px,97vw,calc((100dvh - 136px)*1.7778))}
+.slide{display:none;position:relative;aspect-ratio:16/9;overflow:hidden;padding:clamp(24px,3vw,48px);background:var(--paper);border-top:9px solid var(--lime)}
+.slide.active{display:grid}
+.slide.dark{background:var(--slate);color:#fff;border-top-color:var(--amber)}
+.slide.gold{background:#e8c776;border-top-color:var(--slate)}
+.content{width:100%;max-width:1280px;margin:auto}
+.eyebrow{display:block;margin:0 0 9px;color:#52636a;font-size:.73rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.dark .eyebrow{color:var(--amber)}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.04em}
+h1{margin-bottom:14px;font-size:clamp(2.2rem,4.7vw,5rem);font-weight:900}
+h2{margin-bottom:18px;font-size:clamp(1.8rem,3.8vw,3.7rem);font-weight:900}
+h3{margin-bottom:9px;font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:850}
+.lead{max-width:850px;margin:12px 0 0;font-size:clamp(1rem,1.8vw,1.5rem);line-height:1.45}
+.big-question{max-width:1100px;margin:15px 0;padding:16px 20px;background:#e8edf0;border-left:8px solid var(--amber);font-size:clamp(1.2rem,2.1vw,1.8rem);font-weight:850;line-height:1.32}
+.dark .big-question{background:#283b43;color:#fff;border-color:var(--lime)}
+.deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.goal-card{min-height:150px;padding:17px 18px;background:#fff;border-top:7px solid var(--amber);box-shadow:0 7px 17px #21313820}
+.goal-card:nth-child(2){border-color:var(--lime)}
+.goal-card:nth-child(3){border-color:var(--slate2)}
+.goal-card h3{margin-bottom:8px;color:#33484f}
+.goal-card p{margin:0;font-size:clamp(.8rem,1.2vw,1rem);line-height:1.45}
+.task-card{margin-top:16px;padding:17px 20px;background:#fff;border-left:9px solid var(--amber);box-shadow:0 8px 20px #17272b20}
+.task-text{margin:0;font-size:clamp(1.15rem,2vw,1.7rem);font-weight:700;line-height:1.42}
+.task-text strong{font-weight:900}
+.task-hint{margin:14px 0 0;padding:13px 15px;background:#edf1e4;border-left:6px solid var(--lime);font-size:clamp(.85rem,1.35vw,1.05rem);font-weight:650;line-height:1.45}
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.note{padding:14px 16px;background:#fff;border-bottom:5px solid var(--lime);font-size:.95rem;line-height:1.4}
+.note strong{display:block;margin-bottom:5px;color:var(--slate)}
+.summary-line{margin-top:18px;padding:18px 20px;background:var(--slate);color:#fff;font-size:clamp(1.15rem,2vw,1.7rem);font-weight:750;line-height:1.4}
+.summary-line b{color:var(--amber)}
+.quiz-layout{display:grid;grid-template-columns:minmax(255px,.75fr) minmax(0,1.5fr);gap:20px;align-items:stretch}
+.quiz-left,.quiz-right{min-width:0;padding:17px;background:#fff;border:1px solid #dfe4e2;box-shadow:0 8px 18px #17272b22}
+.quiz-left{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.timer{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;padding:8px 12px;background:var(--slate);color:#fff;font-size:.78rem;font-weight:900}
+.timer output{font-size:1.4rem;color:var(--amber);font-variant-numeric:tabular-nums}
+.wheel-wrap{position:relative;width:min(100%,290px);margin:2px auto}
+.wheel-pointer{position:absolute;z-index:2;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:27px solid var(--slate)}
+#wheel{display:block;width:100%;height:auto;border-radius:50%;border:5px solid var(--slate);transition:transform 2s cubic-bezier(.12,.72,.08,1);box-shadow:0 5px 16px #17272b28}
+.wheel-result{min-height:28px;margin:4px 0;text-align:center;font-size:.8rem;font-weight:850;color:#43565e}
+.wheel-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.wheel-actions button{border:0;border-radius:3px;padding:9px 12px;background:var(--lime);color:#26363d;font-size:.7rem;font-weight:900;cursor:pointer}
+.wheel-actions button.secondary{background:#e7ecee}
+.quiz-instructions{margin:9px 0 0;font-size:.7rem;line-height:1.4;text-align:center;color:#53656c}
+.game-status{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.player-card{padding:10px 12px;background:#edf1e4;border-left:5px solid var(--lime);font-size:.72rem;font-weight:800}
+.player-card.challenger{background:#fff3dc;border-color:var(--amber)}
+.player-card span{display:block;margin-top:3px;font-size:1rem}
+.front-status{margin:0 0 10px;padding:9px 12px;background:var(--slate);color:#fff;font-size:.75rem;font-weight:800}
+.question-card{margin:0;padding:12px 14px;background:#f1f3f2;border-left:6px solid var(--amber)}
+.question-card h3{margin-bottom:0;font-size:clamp(.95rem,1.5vw,1.25rem);line-height:1.35;letter-spacing:-.015em}
+.answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.answer-grid button{min-height:43px;padding:7px 10px;border:2px solid #d7dfe1;background:#fff;color:#2d3e44;text-align:left;font-size:.7rem;font-weight:750;cursor:pointer}
+.answer-grid button:hover:not(:disabled){border-color:var(--slate);background:#f5f7f4}
+.answer-grid button:disabled{opacity:.55;cursor:default}
+.answer-grid button.correct{border-color:#718d22;background:#edf4d8}
+.answer-grid button.incorrect{border-color:#a34f36;background:#f7e4dc}
+.buzzer-row{display:flex;gap:8px;margin-top:7px}
+.buzzer-row button,.next-round,.reset-game{flex:1;min-height:38px;border:0;border-radius:3px;padding:8px 10px;background:var(--slate);color:#fff;font-size:.68rem;font-weight:900;cursor:pointer}
+.buzzer-row button:disabled{opacity:.45}
+.next-round{background:var(--lime);color:#26363d}
+.game-feedback{min-height:34px;margin:7px 0 0;padding:8px 10px;background:#f4f4ee;color:#384b53;font-size:.7rem;font-weight:750;line-height:1.35}
+.game-buttons{display:flex;gap:7px;margin-top:7px}
+.game-buttons button{flex:1}
+.game-map{width:94px;height:112px;position:absolute;right:13px;top:12px;opacity:.5}
+.quiz-title-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.quiz-title-row h2{margin-bottom:4px;font-size:clamp(1.55rem,2.5vw,2.5rem)}
+.quiz-title-row .eyebrow{margin-bottom:5px}
+.page-note{font-size:.7rem;color:#596970;margin:0}
+.compact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.compact-list article{padding:14px 16px;background:#fff;border-left:6px solid var(--amber)}
+.compact-list article:nth-child(2){border-color:var(--lime)}
+.compact-list h3{margin-bottom:5px;font-size:1rem}
+.compact-list p{margin:0;font-size:.82rem;line-height:1.4}
+.modal{width:min(720px,92vw);max-width:92vw;border:0;padding:0;background:#f8f8f4;color:var(--ink);box-shadow:0 20px 70px #0008}
+.modal::backdrop{background:#0009}
+.modal-inner{padding:22px}
+.modal-inner h2{font-size:1.5rem;margin-bottom:8px}
+.modal-inner p{font-size:.85rem;line-height:1.4}
+.roster-input{width:100%;min-height:230px;padding:12px;border:2px solid #bdc9cc;background:#fff;font:600 1rem/1.5 Montserrat,Arial,sans-serif;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
+.modal-actions button{border:0;border-radius:3px;padding:10px 14px;background:var(--slate);color:#fff;font-weight:850;cursor:pointer}
+.modal-actions button.primary{background:var(--lime);color:#243238}
+.controls{position:relative;height:66px;flex:none;display:flex;justify-content:center;align-items:center;gap:12px;color:#fff;background:#26363d}
+.nav-button{min-width:105px;background:var(--amber)}
+.nav-button:disabled{opacity:.4;cursor:default}
+.counter{min-width:55px;text-align:center;font-size:.75rem;font-weight:900}
+.presenting .topbar{display:none}
+.presenting main{padding:0}
+.presenting .deck{width:min(100vw,calc((100dvh - 66px)*1.7778))}
+.presenting .controls{background:#26363d}
+@media(max-width:850px){
+ :root{font-size:16px}.topbar{height:52px;padding:5px 12px}.topbar-note{display:none}
+ main{padding:5px}.deck{width:97vw}
+ .slide{aspect-ratio:auto;height:calc(100dvh - 118px);padding:17px;overflow:auto}
+ .quiz-layout{grid-template-columns:1fr 1.4fr;gap:8px}
+ .quiz-left,.quiz-right{padding:9px}
+ .wheel-wrap{width:min(100%,210px)}
+ .game-map{display:none}
+ .deck-grid{gap:7px}.goal-card{min-height:0;padding:10px}
+ .note-grid{gap:6px}.note{padding:9px}
+ .controls{height:60px;gap:6px}.nav-button{min-width:85px;padding:8px 6px;font-size:.7rem}
+}
+@media(max-width:570px){
+ .quiz-layout{grid-template-columns:1fr}.quiz-left{display:grid;grid-template-columns:115px 1fr;gap:9px}
+ .wheel-wrap{width:108px;grid-row:1/4}.wheel-pointer{border-left-width:9px;border-right-width:9px;border-top-width:17px}
+ .wheel-actions{justify-content:flex-start}.wheel-actions button{padding:7px;font-size:.62rem}
+ .game-status{grid-template-columns:1fr 1fr}.deck-grid,.compact-list,.note-grid{grid-template-columns:1fr}
+ .slide{height:calc(100dvh - 110px)}
+ .controls{height:56px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./">VERTRETUNGS<span>STUNDEN</span></a><span class="topbar-spacer"></span><span class="topbar-note">Geschichte · Afrika</span><button class="present-button" id="startPresentation" type="button">Präsentation starten</button></header>
+<main><div class="deck" id="deck">
+<section class="slide active" aria-label="Afrika-Quiz">
+ <div class="content">
+  <div class="quiz-layout">
+   <div class="quiz-left">
+    <div class="timer"><span>DUELLZEIT</span><output id="timer">10:00</output></div>
+    <div class="wheel-wrap"><span class="wheel-pointer" aria-hidden="true"></span><canvas id="wheel" width="420" height="420" aria-label="Glücksrad zur Auswahl der Kandidatinnen und Kandidaten"></canvas></div>
+    <div id="wheelResult" class="wheel-result">Das Glücksrad wählt zwei Startspieler.</div>
+    <div class="wheel-actions"><button id="editRoster" type="button">Namenliste</button><button id="startDuel" type="button">Duell starten</button></div>
+    <p class="quiz-instructions">Richtig und zuerst geantwortet? Du bleibst vorne. Die andere Person scheidet aus; das Glücksrad zieht eine neue Herausforderung.</p>
+   </div>
+   <div class="quiz-right">
+    <div class="quiz-title-row"><div><span class="eyebrow">Afrika-Topografie</span><h2>Wer bleibt vorne?</h2><p class="page-note">A/B buzzern · Antwort an der Tafel auswählen</p></div>
+     <svg class="game-map" viewBox="0 0 120 150" role="img" aria-label="Schematische Karte Afrikas">
+      <path d="M22 18 L46 10 70 13 92 25 103 43 94 52 108 64 96 77 91 93 83 105 78 122 67 140 56 145 45 132 39 116 31 102 22 91 13 76 16 62 10 49 18 38Z" fill="#acc649" stroke="#384b53" stroke-width="3"/>
+      <path d="M105 102 L111 111 108 129 103 136 100 120Z" fill="#f0b957" stroke="#384b53" stroke-width="2"/>
+      <path d="M42 14 Q57 17 74 18" fill="none" stroke="#f0b957" stroke-width="4"/>
+      <path d="M83 29 Q80 46 72 56 T66 82" fill="none" stroke="#5c6e77" stroke-width="3"/>
+      <path d="M42 70 Q55 65 66 73 T79 85" fill="none" stroke="#5c6e77" stroke-width="3"/>
+     </svg>
+    </div>
+    <div class="game-status">
+     <div class="player-card" id="playerCardA">Startspieler 1<span id="playerA">—</span></div>
+     <div class="player-card challenger" id="playerCardB">Startspieler 2<span id="playerB">—</span></div>
+    </div>
+    <div class="front-status" id="frontStatus">Startet das Duell. Wer richtig antwortet, bleibt im Spiel.</div>
+    <div class="question-card"><span class="eyebrow">Frage</span><h3 id="questionText">Das Glücksrad zieht die beiden Startspieler.</h3></div>
+    <div class="buzzer-row" id="buzzerRow"><button id="buzzA" type="button" disabled>Startspieler 1 ist schneller</button><button id="buzzB" type="button" disabled>Startspieler 2 ist schneller</button></div>
+    <div class="answer-grid" id="answerGrid"></div>
+    <p class="game-feedback" id="gameFeedback" aria-live="polite">Die Klassenliste wird einmal eingetragen. Sie bleibt nur in diesem Browser gespeichert.</p>
+    <div class="game-buttons"><button class="next-round" id="nextRound" type="button" hidden>Neue Herausforderung ziehen</button><button class="next-round" id="newPair" type="button" hidden>Zwei neue Spieler ziehen</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide dark" aria-label="Überschrift und Zielorientierung">
+ <div class="content">
+  <span class="eyebrow">Geschichte · Lehrbuchseiten 42–43</span>
+  <h1>Aus der Geschichte Afrikas</h1>
+  <p class="lead">Frühe Kulturen und der transatlantische Sklavenhandel</p>
+  <div class="big-question">Welche unterschiedlichen Kapitel der Geschichte Afrikas zeigen die Lehrbuchseiten?</div>
+  <div class="deck-grid">
+   <article class="goal-card"><h3>Wissen</h3><p>Beispiele aus Ägypten, der Nok-Kultur und der langen Menschheitsgeschichte Afrikas benennen.</p></article>
+   <article class="goal-card"><h3>Untersuchen</h3><p>Die ägyptische Hochkultur und die Nok-Kultur anhand von Text- und Bildbelegen vergleichen.</p></article>
+   <article class="goal-card"><h3>Einordnen</h3><p>Den Dreieckshandel erklären und die Zahlen der Tabelle zeitlich einordnen.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="slide" aria-label="Aufgabe 1: Afrikas Geschichte">
+ <div class="content">
+  <span class="eyebrow">Lehrbuchseite 42</span>
+  <h2>Welche Spuren erzählen von Afrikas Vergangenheit?</h2>
+  <div class="task-card"><p class="task-text">1. Entnehmt der Zeitleiste und den Abschnitten auf S. 42 je einen Beleg für die frühe Menschheitsgeschichte, die ägyptische Hochkultur und die Nok-Kultur. Notiert jeweils <strong>Ort, Zeit und Zeugnis.</strong> (EA. 8 Min.)</p></div>
+  <div class="note-grid"><div class="note"><strong>Frühe Menschheitsgeschichte</strong>Tansania · frühe Schutzbehausung</div><div class="note"><strong>Ägypten</strong>Papyrus · Pyramiden · Kalender</div><div class="note"><strong>Nok-Kultur</strong>Nigeria · Tonfiguren · Eisenverarbeitung</div></div>
+  <p class="task-hint">Schreibt Stichpunkte in den Hefter. Nutzt Zeitleiste, Bilder und Text auf der Buchseite als Belege.</p>
+ </div>
+</section>
+
+<section class="slide gold" aria-label="Aufgabe 2: Ägypten und Nok">
+ <div class="content">
+  <span class="eyebrow">Lehrbuchseite 42 · Partnerarbeit</span>
+  <h2>Ägypten und Nok: zwei unterschiedliche Kulturen</h2>
+  <div class="task-card"><p class="task-text">2. Vergleicht die ägyptische Hochkultur und die Nok-Kultur. Welche Zeugnisse zeigen, wie die Menschen lebten und arbeiteten? Belegt eure Aussagen mit Angaben von der Buchseite. (PA. 7 Min.)</p></div>
+  <div class="compact-list"><article><h3>Ägypten</h3><p>Papyrus, Pyramiden, Kalender und Bewässerungsanlagen – welche Fähigkeiten und Formen der Organisation werden daran sichtbar?</p></article><article><h3>Nok-Kultur</h3><p>Tonfiguren und Eisenverarbeitung – was verraten diese Funde über Kunst, Handwerk und Alltag?</p></article></div>
+  <p class="task-hint">Haltet eine Gemeinsamkeit und einen Unterschied fest. Vermeidet die Vorstellung, dass es nur eine einzige afrikanische Kulturgeschichte gibt.</p>
+ </div>
+</section>
+
+<section class="slide dark" aria-label="Aufgabe 3: Dreieckshandel">
+ <div class="content">
+  <span class="eyebrow">Lehrbuchseite 43 · Partnerarbeit</span>
+  <h2>Wie funktionierte der Dreieckshandel?</h2>
+  <div class="task-card"><p class="task-text">3. Zeichnet den Dreieckshandel mit den Stationen Europa, Westafrika und Amerika. Ergänzt die Warenströme und den Weg der verschleppten Menschen. Beschreibt mithilfe der Tabelle den Zeitraum mit den höchsten Exportzahlen. Notiert einen Beleg für Zwang oder Ausbeutung aus dem Text. (PA. 10 Min.)</p></div>
+  <div class="compact-list"><article><h3>Europa → Westafrika</h3><p>Tauschgüter werden nach Afrika gebracht.</p></article><article><h3>Westafrika → Amerika</h3><p>Menschen werden gewaltsam verschleppt und zur Arbeit gezwungen.</p></article><article><h3>Amerika → Europa</h3><p>Plantagenprodukte wie Zucker und Tabak werden verschifft.</p></article><article><h3>Zahlen einordnen</h3><p>Welche Tabellenzeile zeigt den Höchstwert? Was sagt die Zahl – und was lässt sie über das Leid der Betroffenen offen?</p></article></div>
+ </div>
+</section>
+
+<section class="slide" aria-label="Zusammenfassung">
+ <div class="content">
+  <span class="eyebrow">Gemeinsamer Abschluss</span>
+  <h2>Was nehmen wir aus den Seiten mit?</h2>
+  <p class="lead">Beantwortet die Stundenfrage mit einem Beispiel aus jeder Buchseite.</p>
+  <div class="summary-line"><b>Afrikas Geschichte umfasst …</b> frühe Kulturen und vielfältige Entwicklungen. Der transatlantische Sklavenhandel war ein gewaltsames Kapitel dieser Geschichte, aber nicht ihre ganze Geschichte.</div>
+  <div class="task-card"><p class="task-text">4. Fasst die Stunde in einem Satz zusammen: „Die Lehrbuchseiten zeigen … . Ein Beispiel dafür ist … .“ (UG. 4 Min.)</p></div>
+ </div>
+</section>
+
+<section class="slide" aria-label="Zusatzrunde Topografiequiz">
+ <div class="content">
+  <span class="eyebrow">Zusatzrunde</span>
+  <h2>Zeigt es auf der Karte</h2>
+  <p class="lead">Zeigt die Orte und Landschaften an der digitalen Tafel. Wer findet sie am schnellsten?</p>
+  <div class="compact-list">
+   <article><h3>1 · Nil</h3><p>Verfolge seinen Lauf bis zum Mittelmeer.</p></article>
+   <article><h3>2 · Sahara</h3><p>Zeige den großen Wüstenraum im Norden.</p></article>
+   <article><h3>3 · Kongobecken</h3><p>Zeige die Region in Zentralafrika.</p></article>
+   <article><h3>4 · Tansania</h3><p>Zeige das Land an der Ostküste.</p></article>
+  </div>
+  <button class="minor-button" id="showBufferAnswers" type="button" style="margin-top:16px">Lösung einblenden</button><p class="task-hint" id="bufferAnswers" hidden>Nil: Nordostafrika · Sahara: Nordafrika · Kongobecken: Zentralafrika · Tansania: Ostafrika</p>
+ </div>
+</section>
+</div></main>
+<footer class="controls" aria-label="Foliensteuerung"><button class="nav-button" id="prev" type="button" disabled>← Zurück</button><span class="counter" id="counter" aria-live="polite">1 / 7</span><button class="nav-button" id="next" type="button">Weiter →</button></footer>
+
+<dialog class="modal" id="rosterDialog" aria-labelledby="rosterTitle"><div class="modal-inner"><h2 id="rosterTitle">Namenliste für das Glücksrad</h2><p>Trage Vornamen ein, jeweils einen pro Zeile. Die Liste wird nur im lokalen Browser gespeichert und nicht an die Website übertragen.</p><textarea class="roster-input" id="rosterInput" placeholder="Mia&#10;Noah&#10;…"></textarea><div class="modal-actions"><button type="button" id="cancelRoster">Abbrechen</button><button type="button" class="primary" id="saveRoster">Namen speichern</button></div></div></dialog>
+
+<script>
+(()=> {
+ const slides=[...document.querySelectorAll('.slide')];let slideIndex=0;
+ const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
+ function showSlide(n){slideIndex=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===slideIndex));counter.textContent=(slideIndex+1)+' / '+slides.length;prev.disabled=slideIndex===0;next.disabled=slideIndex===slides.length-1}
+ prev.addEventListener('click',()=>showSlide(slideIndex-1));next.addEventListener('click',()=>showSlide(slideIndex+1));
+ document.addEventListener('keydown',e=>{if(e.target.matches('button,textarea,input'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();showSlide(slideIndex+1)}if(e.key==='ArrowLeft')showSlide(slideIndex-1)});
+ document.getElementById('startPresentation').addEventListener('click',()=>{document.body.classList.add('presenting');document.documentElement.requestFullscreen?.().catch(()=>{})});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presenting')});
+
+ const questions=[
+  {q:'Welche große Wüste liegt überwiegend im Norden Afrikas?',o:['Namib','Sahara','Kalahari','Danakil'],a:1},
+  {q:'Welcher Fluss fließt durch Ägypten und mündet ins Mittelmeer?',o:['Niger','Kongo','Nil','Sambesi'],a:2},
+  {q:'In welchem Teil Afrikas liegt Nigeria?',o:['Nordafrika','Westafrika','Ostafrika','Südafrika'],a:1},
+  {q:'Wo liegt Tansania?',o:['An der Ostküste','An der Westküste','Im Nordwesten','Im äußersten Süden'],a:0},
+  {q:'In welcher Region befindet sich das Kongobecken?',o:['Nordafrika','Westafrika','Zentralafrika','Südafrika'],a:2},
+  {q:'Wo liegen die Atlasgebirge?',o:['Nordwestafrika','Südostafrika','Zentralafrika','Am Horn von Afrika'],a:0},
+  {q:'Welche große Insel liegt vor der Ostküste Afrikas?',o:['Madeira','Madagaskar','Sansibar','Kap Verde'],a:1},
+  {q:'Welche Wüste liegt im südlichen Afrika?',o:['Sahara','Kalahari','Libysche Wüste','Danakil'],a:1},
+  {q:'In welchem Teil Afrikas liegt der Niger?',o:['Westafrika','Ostafrika','Südafrika','Nordostafrika'],a:0},
+  {q:'Welcher große See liegt zwischen Uganda, Kenia und Tansania?',o:['Tanganjikasee','Tschadsee','Victoriasee','Malawisee'],a:2},
+  {q:'Wo liegt Ägypten?',o:['Nordosten Afrikas','Südwesten Afrikas','Zentralafrika','Südosten Afrikas'],a:0},
+  {q:'An welchem Ende Afrikas liegt das Kap der Guten Hoffnung?',o:['Im Norden','Im Osten','Im Süden','Im Westen'],a:2}
+ ];
+ let roster=[];try{roster=JSON.parse(localStorage.getItem('afrikaQuizRoster')||'[]')}catch{}
+ const rosterDialog=document.getElementById('rosterDialog'),rosterInput=document.getElementById('rosterInput');
+ const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d');
+ const wheelResult=document.getElementById('wheelResult'),timerOut=document.getElementById('timer');
+ const playerA=document.getElementById('playerA'),playerB=document.getElementById('playerB'),frontStatus=document.getElementById('frontStatus');
+ const questionText=document.getElementById('questionText'),answerGrid=document.getElementById('answerGrid');
+ const feedback=document.getElementById('gameFeedback'),buzzA=document.getElementById('buzzA'),buzzB=document.getElementById('buzzB');
+ const nextRound=document.getElementById('nextRound'),newPair=document.getElementById('newPair');
+ const palette=['#acc649','#f0b957','#5c6e77','#d7e0b0','#d99c44','#87989c','#c9d6d5','#e7c776'];
+ let game={a:'',b:'',leader:'',responder:'',wrong:[],question:null,used:new Set(),scores:{},started:false,ended:false,remaining:600,interval:null,qIndex:0};
+ function drawWheel(names){
+  const w=canvas.width,h=canvas.height,r=198,cx=w/2,cy=h/2;ctx.clearRect(0,0,w,h);
+  if(!names.length){ctx.fillStyle='#e7ecee';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#384b53';ctx.font='700 18px Montserrat,Arial';ctx.textAlign='center';ctx.fillText('Namenliste',cx,cy);return}
+  const angle=Math.PI*2/names.length;
+  names.forEach((name,i)=>{const start=-Math.PI/2+i*angle,end=start+angle;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();ctx.fillStyle=palette[i%palette.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.save();ctx.translate(cx,cy);ctx.rotate(start+angle/2);ctx.textAlign='right';ctx.fillStyle='#26363d';ctx.font='800 '+(names.length>18?'12':'15')+'px Montserrat,Arial';let label=name.length>17?name.slice(0,16)+'…':name;ctx.fillText(label,r-18,5);ctx.restore()});
+  ctx.beginPath();ctx.arc(cx,cy,34,0,Math.PI*2);ctx.fillStyle='#384b53';ctx.fill();ctx.fillStyle='#fff';ctx.font='900 14px Montserrat,Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('LOS',cx,cy);
+ }
+ function spinPick(pool){
+  if(!pool.length)return Promise.resolve('');
+  const chosen=pool[Math.floor(Math.random()*pool.length)],idx=pool.indexOf(chosen),sector=360/pool.length,target=360*5+(360-(idx+.5)*sector);
+  drawWheel(pool);canvas.style.transition='none';canvas.style.transform='rotate(0deg)';void canvas.offsetWidth;
+  requestAnimationFrame(()=>{canvas.style.transition='transform 1.8s cubic-bezier(.12,.72,.08,1)';canvas.style.transform='rotate('+target+'deg)'});
+  wheelResult.textContent='Das Glücksrad dreht …';
+  return new Promise(resolve=>setTimeout(()=>{wheelResult.textContent='Ausgewählt: '+chosen;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';resolve(chosen)},1900));
+ }
+ document.getElementById('editRoster').addEventListener('click',()=>{rosterInput.value=roster.join('\n');rosterDialog.showModal()});
+ document.getElementById('cancelRoster').addEventListener('click',()=>rosterDialog.close());
+ document.getElementById('saveRoster').addEventListener('click',()=>{roster=[...new Set(rosterInput.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];localStorage.setItem('afrikaQuizRoster',JSON.stringify(roster));drawWheel(roster);wheelResult.textContent=roster.length+' Namen bereit';rosterDialog.close()});
+ const shuffledQuestion=()=>{game.qIndex=(game.qIndex+1)%questions.length;return questions[(game.qIndex+Math.floor(Math.random()*questions.length))%questions.length]};
+ function updatePlayers(){playerA.textContent=game.a||'—';playerB.textContent=game.b||'—';frontStatus.textContent=game.leader?('Vorne: '+game.leader+' · richtige Antworten: '+(game.scores[game.leader]||0)):'Noch niemand ist vorne.'}
+ function setQuestion(){
+  game.question=shuffledQuestion();game.responder='';game.wrong=[];
+  questionText.textContent=game.question.q;answerGrid.innerHTML='';
+  game.question.o.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.disabled=true;b.textContent=String.fromCharCode(65+i)+'. '+option;b.addEventListener('click',()=>chooseAnswer(i,b));answerGrid.appendChild(b)});
+  buzzA.disabled=!game.started||game.ended;buzzB.disabled=!game.started||game.ended;
+  buzzA.textContent=(game.a||'Startspieler 1')+' buzzert';buzzB.textContent=(game.b||'Startspieler 2')+' buzzert';
+  feedback.textContent=game.started?'Wer weiß es schneller? Eine Person buzzert und wählt dann die Antwort.':'Das Glücksrad zieht die beiden Startspieler.';
+  nextRound.hidden=true;newPair.hidden=true;
+ }
+ function startClock(){
+  game.remaining=600;game.started=true;game.ended=false;timerOut.textContent='10:00';clearInterval(game.interval);
+  game.interval=setInterval(()=>{game.remaining--;const mm=String(Math.floor(game.remaining/60)).padStart(2,'0'),ss=String(game.remaining%60).padStart(2,'0');timerOut.textContent=mm+':'+ss;if(game.remaining<=0)endGame()},1000);
+ }
+ function endGame(){
+  clearInterval(game.interval);game.ended=true;game.started=false;timerOut.textContent='00:00';
+  const winner=game.leader||[game.a,game.b].sort((x,y)=>(game.scores[y]||0)-(game.scores[x]||0))[0];
+  frontStatus.textContent=winner?'ZEIT ABGELAUFEN · '+winner+' gewinnt!':'Zeit abgelaufen · Das Duell endet unentschieden.';
+  feedback.textContent='Das Topografiequiz ist beendet. Wechselt zur nächsten Folie.';
+  buzzA.disabled=true;buzzB.disabled=true;[...answerGrid.children].forEach(b=>b.disabled=true);
+  nextRound.hidden=true;newPair.hidden=true;
+ }
+ async function startDuel(){
+  if(roster.length<2){rosterInput.value=roster.join('\n');rosterDialog.showModal();feedback.textContent='Trage mindestens zwei Namen ein und starte das Duell erneut.';return}
+  game.started=false;game.ended=false;game.used=new Set();game.leader='';game.scores={};
+  const firstPool=[...roster],a=await spinPick(firstPool);game.used.add(a);
+  const b=await spinPick(firstPool.filter(n=>n!==a));game.used.add(b);
+  game.a=a;game.b=b;updatePlayers();setQuestion();startClock();
+  feedback.textContent='10 Minuten laufen! Wer zuerst richtig antwortet, bleibt vorne.';
+ }
+ document.getElementById('startDuel').addEventListener('click',startDuel);
+ function buzzer(person){if(!game.started||game.ended||game.responder||!game.question)return;game.responder=person;feedback.textContent=person+' ist zuerst. Wähle die Antwort an der Tafel.';[...answerGrid.children].forEach(b=>b.disabled=false);buzzA.disabled=true;buzzB.disabled=true}
+ buzzA.addEventListener('click',()=>buzzer(game.a));buzzB.addEventListener('click',()=>buzzer(game.b));
+ function chooseAnswer(index,button){
+  if(!game.responder||game.ended)return;
+  [...answerGrid.children].forEach(b=>b.disabled=true);
+  if(index===game.question.a){
+   button.classList.add('correct');const winner=game.responder,loser=winner===game.a?game.b:game.a;
+   game.leader=winner;game.scores[winner]=(game.scores[winner]||0)+1;game.used.add(loser);updatePlayers();
+   feedback.textContent=winner+' hat richtig und schnell geantwortet und bleibt vorne. '+loser+' scheidet aus.';
+   nextRound.hidden=false;nextRound.textContent='Neue Herausforderung ziehen';
+  }else{
+   button.classList.add('incorrect');game.wrong.push(game.responder);
+   if(game.wrong.length===1){
+    const other=game.responder===game.a?game.b:game.a;game.responder=other;
+    feedback.textContent='Das war nicht richtig. '+other+' darf übernehmen.';
+    [...answerGrid.children].forEach(b=>{b.disabled=false;b.classList.remove('incorrect')});
+   }else{
+    const correct=game.question.o[game.question.a];
+    [...answerGrid.children].forEach((b,i)=>{if(i===game.question.a)b.classList.add('correct')});
+    feedback.textContent='Beide Antworten waren falsch. Richtig ist: '+correct+'. Es folgt eine neue Frage für dieselben zwei Spieler.';
+    game.responder='';nextRound.hidden=false;nextRound.textContent=game.leader?'Neue Herausforderung ziehen':'Nächste Frage';
+   }
+  }
+  if(game.remaining<=0)endGame();
+ }
+ async function nextChallenge(){
+  if(!game.leader)return nextQuestionSamePair();
+  let pool=roster.filter(n=>n!==game.leader&&!game.used.has(n));
+  if(!pool.length){game.used=new Set([game.leader]);pool=roster.filter(n=>n!==game.leader)}
+  if(!pool.length){feedback.textContent='Es gibt keinen weiteren Namen auf dem Glücksrad.';return}
+  const challenger=await spinPick(pool);game.used.add(challenger);game.a=game.leader;game.b=challenger;updatePlayers();setQuestion();
+ }
+ function nextQuestionSamePair(){setQuestion()}
+ nextRound.addEventListener('click',()=>{if(game.leader&&nextRound.textContent.includes('Herausforderung'))nextChallenge();else nextQuestionSamePair()});
+ newPair.addEventListener('click',async()=>{let pool=roster.filter(n=>!game.used.has(n));if(pool.length<2){game.used=new Set();pool=[...roster]}const a=await spinPick(pool);game.used.add(a);const b=await spinPick(pool.filter(n=>n!==a));game.used.add(b);game.a=a;game.b=b;game.leader='';updatePlayers();setQuestion()});
+ drawWheel(roster);
+ document.getElementById('showBufferAnswers').addEventListener('click',e=>{const box=document.getElementById('bufferAnswers');box.hidden=!box.hidden;e.currentTarget.textContent=box.hidden?'Lösung einblenden':'Lösung ausblenden'});
+})();
+</script>
+</body></html>
