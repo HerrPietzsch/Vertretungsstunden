@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c74">
+<title>Da knurrt doch was! | Vertretungsstunden</title>
+<style>
+:root{--navy:#183c74;--blue:#2875b9;--sky:#dceeff;--green:#73b96b;--green-light:#e4f4dd;--yellow:#ffd85c;--paper:#fffdf4;--ink:#17345e;--muted:#547094;--line:#cfe3f2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:#dceaf2}
+body{min-height:100vh;display:flex;flex-direction:column}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);background:var(--navy);color:white;box-shadow:0 3px 12px #16365c30;z-index:2}
+.brand{font-weight:800;letter-spacing:.03em;font-size:clamp(15px,1.8vw,20px)}
+.brand span{color:var(--yellow)}
+.header-note{font-size:14px;opacity:.86}
+main{flex:1;display:grid;place-items:center;padding:clamp(14px,3vw,34px)}
+.slide{display:none;position:relative;width:min(1440px,100%);min-height:min(760px,calc(100vh - 142px));overflow:hidden;padding:clamp(28px,5vw,76px);border:4px solid white;border-radius:28px;background:
+ repeating-linear-gradient(to bottom,transparent 0,transparent 43px,var(--line) 44px,var(--line) 45px),
+ linear-gradient(var(--paper),var(--paper));box-shadow:0 18px 48px #16365c24}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:appear .24s ease-out}
+@keyframes appear{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.slide:before{content:"";position:absolute;left:clamp(16px,3vw,42px);top:0;bottom:0;border-left:2px solid #f5aaa2;opacity:.8}
+.content{position:relative;z-index:1;margin-left:clamp(12px,2vw,28px);max-width:1160px;width:100%;margin-right:auto;margin-left:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--green-light);color:#286b3d;font-weight:800;font-size:clamp(13px,1.4vw,17px);letter-spacing:.04em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,7vw,92px);line-height:1.02;letter-spacing:-.04em;color:var(--navy);margin:24px 0}
+h2{font-size:clamp(32px,5vw,62px);line-height:1.08;color:var(--navy);letter-spacing:-.03em;margin:20px 0 28px}
+h3{font-size:clamp(22px,2.4vw,32px);color:var(--navy);margin-bottom:10px}
+p,li{font-size:clamp(20px,2.3vw,30px);line-height:1.45}
+.lead{font-size:clamp(23px,3vw,38px);max-width:900px;color:#365b83}
+.big-sentence{padding:clamp(20px,3vw,38px);background:white;border:3px dashed var(--blue);border-radius:24px;font-size:clamp(27px,4vw,52px);font-weight:800;line-height:1.25;color:var(--navy);box-shadow:7px 7px 0 var(--yellow);margin:20px 0}
+.callout{background:white;border-radius:20px;padding:clamp(18px,2.6vw,32px);border-left:10px solid var(--green);box-shadow:0 5px 16px #16365c12}
+.callout.yellow{border-color:var(--yellow)}
+.callout.blue{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.card{background:#fff;border:2px solid #d5e5f1;border-radius:20px;padding:20px 24px;box-shadow:0 4px 12px #183c7410}
+.card.green{background:var(--green-light);border-color:#b9dcb0}
+.card.yellow{background:#fff5cb;border-color:#f5dc82}
+.card.blue{background:var(--sky);border-color:#bddcf5}
+.card p,.card li{font-size:clamp(18px,2vw,26px);margin-bottom:0}
+.rule{display:flex;gap:16px;align-items:flex-start;margin:14px 0;font-size:clamp(21px,2.5vw,32px);line-height:1.4}
+.number{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-weight:900;color:var(--navy)}
+.tasklist{counter-reset:item;list-style:none;padding:0;margin:0}
+.tasklist li{counter-increment:item;display:flex;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed #b6cee0}
+.tasklist li:before{content:counter(item);flex:0 0 38px;height:38px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:20px}
+.options{font-size:.82em;color:var(--muted);display:block;margin-top:3px}
+.answer{color:#24643d;font-weight:900}
+.tag{display:inline-block;background:var(--yellow);color:var(--navy);padding:4px 12px;border-radius:10px;font-weight:900}
+.center{text-align:center}
+.sticker{position:absolute;right:5%;top:7%;font-size:clamp(44px,7vw,88px);transform:rotate(8deg)}
+footer{height:70px;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 18px}
+button{border:0;border-radius:14px;background:var(--navy);color:white;font:700 16px "Trebuchet MS",Arial,sans-serif;padding:13px 20px;cursor:pointer;box-shadow:0 3px 0 #0e2853;transition:transform .12s,background .12s}
+button:hover{background:#24589b;transform:translateY(-1px)}
+button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+button.secondary{background:white;color:var(--navy);border:2px solid #bbd2e5;box-shadow:0 3px 0 #b5cce0}
+.counter{min-width:72px;text-align:center;font-weight:800;color:var(--navy)}
+.progress{position:fixed;left:0;bottom:0;height:5px;width:0;background:var(--yellow);z-index:5;transition:width .2s}
+.fullscreen{position:fixed;right:14px;bottom:14px;font-size:13px;padding:10px 13px;z-index:6}
+.hint{font-size:clamp(15px,1.7vw,20px);color:var(--muted);margin-top:14px}
+
+.tool-toolbar{position:fixed;z-index:20;left:50%;bottom:82px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100vw - 24px);padding:8px;border:1px solid #ffffff50;border-radius:16px;background:rgba(24,60,116,.97);box-shadow:0 10px 24px #102f5740}
+.tool-toolbar button{min-width:100px;padding:10px 12px;border:1px solid #ffd85c;background:#183c74;color:#fff;border-radius:10px;box-shadow:none;font-size:14px}
+.tool-toolbar button:hover,.tool-toolbar button[aria-expanded=true]{background:#ffd85c;color:#17345e}
+.lesson-tools{position:fixed;z-index:19;left:50%;bottom:148px;transform:translateX(-50%);width:min(980px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:22px;border:3px solid #ffd85c;border-radius:20px;background:#fffdf4;color:#17345e;box-shadow:0 16px 42px #102f5750}
+.lesson-tools[hidden]{display:none}
+.lesson-tools-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ffd85c;font-size:24px}
+.lesson-tools-head button{padding:5px 12px;background:#183c74;color:#fff}
+.lesson-tools section label{display:block;font-weight:800;margin:8px 0}
+.lesson-tools textarea{display:block;width:100%;padding:12px;border:2px solid #cfe3f2;border-radius:10px;background:#fff;color:#17345e;font:500 17px/1.5 "Trebuchet MS",Arial,sans-serif;resize:vertical}
+.lesson-tools input{padding:9px;border:2px solid #cfe3f2;border-radius:8px;font:700 17px "Trebuchet MS",Arial,sans-serif;color:#17345e}
+.big-clock,.big-timer{margin:12px 0;text-align:center;font-size:clamp(42px,8vw,88px);font-weight:900;color:#183c74;font-variant-numeric:tabular-nums}
+.tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.groups-actions label{margin-right:auto}
+.wheel-stage{position:relative;width:min(600px,76vw);margin:18px auto}
+.wheel-stage canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:8px solid #fff;border-radius:50%;box-shadow:0 10px 24px #183c7430}
+.wheel-pointer{position:absolute;z-index:2;top:-8px;left:50%;transform:translateX(-50%);font-size:clamp(30px,5vw,56px);line-height:1;color:#183c74;text-shadow:0 2px #ffd85c}
+.group-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
+.group-results article{padding:12px;border:2px solid #b9dcb0;border-top:6px solid #73b96b;border-radius:12px;background:#e4f4dd;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.group-results article:nth-child(even){border-color:#f5dc82;background:#fff5cb}
+.group-results h3{margin:0 0 8px;color:#183c74;font-size:19px}
+[data-group-status],[data-note-status]{min-height:1.4em;font-weight:700;color:#286b3d}
+@media(max-width:700px){.tool-toolbar{bottom:68px}.tool-toolbar button{min-width:auto;padding:9px 10px;font-size:12px}.lesson-tools{bottom:128px;padding:16px}.wheel-stage{width:min(600px,76vw)}.groups-actions{align-items:flex-start}}
+@media(max-width:700px){header{height:54px}.header-note{display:none}.slide{min-height:calc(100vh - 126px);padding:28px 22px 28px 32px;border-radius:18px}.grid{grid-template-columns:1fr;gap:10px}.card{padding:14px 18px}.slide:before{left:16px}footer{height:62px}button{padding:11px 15px}.sticker{right:7%;top:5%}}
+@media print{body{display:block;background:white}header,footer,.fullscreen,.progress{display:none!important}main{display:block;padding:0}.slide{display:flex!important;min-height:0;width:100%;height:100vh;border:0;border-radius:0;box-shadow:none;page-break-after:always}}
+</style>
+<style>
+@media screen{body>header{height:6vh}main{padding:1vh 2vw}.slide{min-height:79vh;padding:2vh 5vw}.content{max-width:1450px}footer{height:10vh}.tool-toolbar{display:none;position:static;transform:none;width:auto;flex-wrap:nowrap;padding:3px}.tool-toolbar button{min-width:0;padding:8px} :fullscreen .tool-toolbar{display:flex} .fullscreen{position:static}footer{flex-wrap:wrap}h2{font-size:min(4vw,6.6vh);margin:1.6vh 0 2.4vh}p,.callout p{font-size:min(2.28vw,3.8vh);line-height:1.32;margin:1.7vh 0}.callout{padding:1vh 1.6vw;margin-top:2vh}.callout p{margin:0;font-weight:bold}.ex,.sound{font-size:min(2.85vw,4.7vh);line-height:1.55}.strip,.sound{background:#ffe897;padding:.3em .6em;border-radius:12px;width:fit-content;font-weight:bold}.slide:first-child .sound{transform:rotate(-4deg);font-size:7vw;margin:4vh 0;border-radius:1em 1em 1em 0;box-shadow:5px 6px #183c74}.slide:first-child h2{font-size:6vw}i{font-style:normal;color:#ac2138;font-weight:900}b,u{color:#006452}.strip{font-size:min(2vw,3.4vh)}
+@media(max-width:850px){p,.callout p,.strip,.ex,.sound{font-size:20px}h2,.slide:first-child h2{font-size:30px}.tool-toolbar{flex-wrap:wrap}body>header,footer{height:auto;min-height:55px}.slide{padding:22px 18px 22px 35px}}}
+</style><style>@media screen and (min-width:851px){.slide{padding:1.6vh 5vw}footer button{padding:9px;font-size:15px}.ex{line-height:1.36} .slide:nth-child(5) p,.slide:nth-child(9) p{font-size:min(2.15vw,3.55vh)}.slide:nth-child(5) .ex{font-size:min(2.5vw,4vh)}} </style></head>
+<body>
+<header><div class="brand">Wörtliche Rede <span>· <time></time></span></div><div class="header-note">Deutsch · Klasse 5 &nbsp; <a href="./index.html" style="color:#fff;font-weight:800;text-decoration:none">← Stundenauswahl</a></div></header>
+<main id="deck">
+<section class="slide active"><div class="content"><span class="eyebrow">Deutsch · Klasse 5</span><h2>Da knurrt doch was!</h2><div class='sound'>Grrrrr …</div><p>Mitten in der Mathestunde knurrte mein Rucksack.</p><p><b>Was würdest du jetzt sagen?</b></p></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">Zwei Stimmen gesucht</span><h2>Was hört ihr beim Lesen?</h2><p><b>A</b> Ben fragte mich, ob ich Hunger hätte. Ich sagte ihm leise, dass das Geräusch aus meinem Rucksack kam.</p><p><b>B</b> Ben fragte mich: „Hast du Hunger?“<br>„Das kommt aus meinem Rucksack“, flüsterte ich.</p><div class="callout blue"><p>1. Lest beide Fassungen vor. Vergleicht, wie die Szene auf euch wirkt. Woran hört ihr, wie ich mich fühle? (UG. 4 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">Für den Hefter</span><h2>Eine Erlebniserzählung schreiben</h2><div class='sound'>Wie macht wörtliche Rede mein Erlebnis spannend?</div><p>1. Wie setze ich die Satzzeichen?</p><p>2. Was sagen meine Figuren im spannendsten Moment?</p><div class="callout blue"><p>2. Schreibe Überschrift und Stundenfrage in deinen Hefter. (EA. 2 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">1 · Die Satzzeichen</span><h2>Wer sagt was?</h2><p>Der <b>Begleitsatz</b> verrät, wer wie spricht. Die genauen Worte stehen in Anführungszeichen.</p><p class='ex'><b>Ben fragte</b><i>: „</i>Hast du Hunger<i>?“</i></p><p>Steht der Begleitsatz vorn, folgt ein Doppelpunkt. Das Satzzeichen gehört vor das schließende Anführungszeichen.</p></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">1 · Die Satzzeichen</span><h2>Der Begleitsatz steht hinten</h2><p class='strip'>Ben fragte: „Hast du Hunger?“</p><p class='ex'><i>„</i>Ich höre etwas<i>“,</i> <b>flüsterte ich.</b><br><i>„</i>Hörst du das auch<i>?“,</i> <b>fragte ich.</b><br><i>„</i>Pass auf<i>!“,</i> <b>rief Ben.</b></p><p>Der Punkt der Aussage fällt weg. Fragezeichen und Ausrufezeichen bleiben. Nach dem Anführungszeichen folgt ein Komma.</p><div class="callout blue"><p>3. Schreibe den Satz im gelben Feld und die ersten beiden Beispiele darunter ab. Kreise die Anführungszeichen ein. (EA. 2 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">1 · Übung</span><h2>Die Zeichen sind verschwunden</h2><p class='ex'>a) Ben fragte Ist da ein Tier drin<br>b) Das weiß ich nicht murmelte ich<br>c) Lass die Tasche zu rief Ben</p><p>Zeichenvorrat &nbsp; <i>„ &nbsp; “ &nbsp; : &nbsp; , &nbsp; . &nbsp; ? &nbsp; !</i></p><div class="callout blue"><p>4. Schreibe die drei Sätze vollständig in deinen Hefter. Ergänze die fehlenden Satzzeichen. Unterstreiche jeden Begleitsatz. (EA. 5 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">1 · Vergleich</span><h2>Stimmt jedes Zeichen?</h2><p class='ex'>a) <u>Ben fragte</u><i>: „</i>Ist da ein Tier drin<i>?“</i><br>b) <i>„</i>Das weiß ich nicht<i>“,</i> <u>murmelte ich.</u><br>c) <i>„</i>Lass die Tasche zu<i>!“,</i> <u>rief Ben.</u></p><div class="callout blue"><p>5. Vergleicht und verbessert eure Sätze. Erklärt, warum bei c) ein Ausrufezeichen und ein Komma stehen. (PA. 3 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">2 · Der spannendste Moment</span><h2>Was traue ich mich zu sagen?</h2><p>Mein Finger lag schon am Reißverschluss. Da bewegte sich die Tasche.</p><p class='ex'>„Ich mache jetzt auf“, sagte ich.<br>„Halt meine Hand!“, flüsterte ich.</p><div class="callout blue"><p>6. Lest beide Möglichkeiten mit passender Stimme. Welche Worte verraten meine Angst? Begründet eure Wahl. (UG. 4 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">2 · Schreibzeit</span><h2>Da knurrt doch was!</h2><p><strong>Anfang</strong> · Wo warst du und wer saß neben dir?</p><p><strong>Höhepunkt</strong> · Dein Rucksack knurrte. Was spürtest du? Was habt ihr kurz vor dem Öffnen gesagt?</p><p><strong>Schluss</strong> · Was steckte dahinter? Wie reagiertest du?</p><p class='strip'>Starthilfe · Mitten in der Mathestunde … &nbsp; | &nbsp; flüsterte · stammelte · rief</p><div class="callout blue"><p>7. Erzähle das Erlebnis in deinem Hefter in der Ich-Form und im Präteritum (6–8 Sätze). Nutze zweimal wörtliche Rede, einmal mit Begleitsatz vorn und einmal hinten. (EA. 14 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">2 · Schreibkonferenz</span><h2>Könnt ihr die Spannung hören?</h2><p>✓ Wird klar, was im Rucksack knurrte?</p><p>✓ Was verrät die wörtliche Rede über ein Gefühl?</p><p>✓ Steht der Begleitsatz einmal vorn und einmal hinten? Prüft auch die Satzzeichen.</p><div class="callout blue"><p>8. Lest euch eure Geschichten vor. Nennt einander eine gelungene Stelle und gebt einen Tipp. Verbessert danach eine Stelle im eigenen Text. (PA. 4 Min.)</p></div></div></section>
+<section class="slide"><div class="content"><span class="eyebrow">Zum Vorlesen</span><h2>Wie macht wörtliche Rede mein Erlebnis spannend?</h2><p class='ex'>„Als du … vorgelesen hast, konnte ich mir genau vorstellen, wie …“</p><div class="callout blue"><p>9. Lest eine besonders spannende Stelle vor. Beantwortet die Stundenfrage mit einem Beispiel aus dem Text. (UG. 3 Min.)</p></div></div></section></main>
+<footer>
+ <button class="secondary" id="prev" aria-label="Vorherige Folie">← Zurück</button>
+ <div class="counter" id="counter" aria-live="polite">1 / 11</div>
+ <button id="next" aria-label="Nächste Folie">Weiter →</button>
+<nav class="tool-toolbar" id="lessonToolsNav" aria-label="Unterrichtswerkzeuge">
+ <button type="button" data-tool-open="clock"><span aria-hidden="true">◷</span> Uhr</button><button type="button" data-tool-open="timer"><span aria-hidden="true">⏱</span> Timer</button><button type="button" data-tool-open="notes"><span aria-hidden="true">✎</span> Notizen</button><button type="button" data-tool-open="wheel"><span aria-hidden="true">◉</span> Glücksrad</button><button type="button" data-tool-open="groups"><span aria-hidden="true">▦</span> Gruppen</button>
+</nav>
+<aside class="lesson-tools" id="lessonTools" data-active-tool="" hidden aria-label="Unterrichtswerkzeuge">
+ <header class="lesson-tools-head"><strong data-tool-title>Werkzeuge</strong><button type="button" data-tool-close aria-label="Werkzeug schließen">×</button></header>
+ <section data-tool-view="clock" hidden><div class="big-clock" data-live-clock>--:--:--</div><p>Aktuelle Uhrzeit</p></section>
+ <section data-tool-view="timer" hidden><label for="timerMinutes">Dauer in Minuten</label><input id="timerMinutes" type="number" min="1" max="120" value="5"><div class="big-timer" data-timer-display>05:00</div><div class="tool-actions"><button type="button" data-timer-start>Start</button><button type="button" data-timer-pause>Pause</button><button type="button" data-timer-reset>Zurücksetzen</button></div></section>
+ <section data-tool-view="notes" hidden><p data-note-title>Notizen zur aktuellen Folie</p><label for="slideNotes">Gedanken, Fragen und Merksätze</label><textarea id="slideNotes" data-slide-notes rows="7" placeholder="Notizen zu dieser Folie …"></textarea><div class="tool-actions"><button type="button" data-clear-notes>Notizen löschen</button></div><p data-note-status aria-live="polite">Wird in diesem Browser gespeichert.</p></section>
+ <section data-tool-view="wheel" hidden><label for="wheelNames">Namenliste · ein Name pro Zeile</label><textarea id="wheelNames" data-wheel-names rows="4" placeholder="Namen hier eintragen"></textarea><div class="wheel-stage"><canvas data-wheel-canvas width="600" height="600" aria-label="Glücksrad"></canvas><span class="wheel-pointer" aria-hidden="true">▼</span></div><div class="tool-actions"><button type="button" data-wheel-spin>Glücksrad drehen</button></div><output data-wheel-result aria-live="polite"></output></section>
+ <section data-tool-view="groups" hidden><label for="groupNames">Namenliste · ein Name pro Zeile</label><textarea id="groupNames" data-group-names rows="5" placeholder="Namen hier eintragen"></textarea><div class="tool-actions groups-actions"><label for="groupCount">Anzahl der Gruppen</label><input id="groupCount" data-group-count type="number" min="2" max="20" value="4"><button type="button" data-save-group-names>Namen speichern</button><button type="button" data-groups-generate>Gruppen bilden</button></div><p data-group-status aria-live="polite"></p><div class="group-results" data-group-results aria-live="polite"></div></section>
+</aside>
+<button class="fullscreen" id="full">⛶ Vollbild</button></footer>
+
+<div class="progress" id="progress"></div>
+<script>
+(function(){
+ const slides=Array.from(document.querySelectorAll('.slide'));
+ let index=0;
+ const counter=document.getElementById('counter');
+ const progress=document.getElementById('progress');
+ const prev=document.getElementById('prev');
+ const next=document.getElementById('next');
+ function show(n){
+  index=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+  counter.textContent=(index+1)+' / '+slides.length;
+  progress.style.width=((index+1)/slides.length*100)+'%';
+  prev.disabled=index===0; next.disabled=index===slides.length-1;
+  prev.style.opacity=index===0?'.45':'1'; next.style.opacity=index===slides.length-1?'.45':'1';
+ }
+ prev.addEventListener('click',()=>show(index-1));
+ next.addEventListener('click',()=>show(index+1));
+ document.addEventListener('keydown',e=>{
+  if(!toolPanel.hidden&&e.key==='Escape'){toolPanel.hidden=true;toolButtons.forEach(button=>button.setAttribute('aria-expanded','false'));return}
+  if(e.target.matches('input,textarea')) return;
+  if(e.key==='ArrowRight'||(e.key===' '&&!e.target.matches('button'))||e.key==='PageDown'){e.preventDefault();show(index+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1)}
+  if(e.key==='Home')document.querySelector('time').textContent=new Date().toLocaleDateString('de-DE');show(0);
+  if(e.key==='End')show(slides.length-1);
+ });
+ document.getElementById('full').addEventListener('click',async()=>{
+  try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}catch(e){}
+ });
+ const toolPanel=document.getElementById('lessonTools');
+ const toolButtons=[...document.querySelectorAll('[data-tool-open]')];
+ const toolViews=[...toolPanel.querySelectorAll('[data-tool-view]')];
+ const toolNames={clock:'Uhr',timer:'Timer',notes:'Notizen',wheel:'Glücksrad',groups:'Gruppengenerator'};
+ const openTool=name=>{
+  const alreadyOpen=!toolPanel.hidden&&toolPanel.dataset.activeTool===name;
+  toolPanel.hidden=alreadyOpen;
+  toolButtons.forEach(button=>button.setAttribute('aria-expanded',String(!alreadyOpen&&button.dataset.toolOpen===name)));
+  if(alreadyOpen)return;
+  toolPanel.dataset.activeTool=name;
+  toolPanel.querySelector('[data-tool-title]').textContent=toolNames[name];
+  toolViews.forEach(view=>view.hidden=view.dataset.toolView!==name);
+  if(name==='notes'){
+   const activeSlide=slides[index], title=activeSlide.querySelector('h1,h2,h3')?.textContent.trim()||('Folie '+(index+1));
+   const key='vertretung-notiz:'+location.pathname+':'+index, area=toolPanel.querySelector('[data-slide-notes]');
+   toolPanel.querySelector('[data-note-title]').textContent='Notizen · '+title;
+   try{area.value=localStorage.getItem(key)||''}catch(e){area.value=''}
+   area.dataset.key=key;
+  }
+  if(name==='wheel'){groupField.value=wheelField.value;drawWheel()}
+  if(name==='groups'){groupField.value=wheelField.value;groupResults.replaceChildren()}
+ };
+ toolButtons.forEach(button=>button.addEventListener('click',()=>openTool(button.dataset.toolOpen)));
+ toolPanel.querySelector('[data-tool-close]').addEventListener('click',()=>{toolPanel.hidden=true;toolButtons.forEach(button=>button.setAttribute('aria-expanded','false'))});
+ const clock=toolPanel.querySelector('[data-live-clock]');
+ const tickClock=()=>clock.textContent=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());
+ tickClock();window.setInterval(tickClock,1000);
+ let remaining=300,timerInterval=null;
+ const timerDisplay=toolPanel.querySelector('[data-timer-display]');
+ const paintTimer=()=>{timerDisplay.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');timerDisplay.classList.toggle('is-finished',remaining===0)};
+ const resetTimer=()=>{clearInterval(timerInterval);timerInterval=null;remaining=Math.max(1,Math.min(120,Number(toolPanel.querySelector('#timerMinutes').value)||5))*60;paintTimer()};
+ toolPanel.querySelector('#timerMinutes').addEventListener('change',resetTimer);
+ toolPanel.querySelector('[data-timer-start]').addEventListener('click',()=>{if(timerInterval||remaining<=0)return;timerInterval=setInterval(()=>{remaining=Math.max(0,remaining-1);paintTimer();if(!remaining){clearInterval(timerInterval);timerInterval=null;playTone('finish')}},1000)});
+ toolPanel.querySelector('[data-timer-pause]').addEventListener('click',()=>{clearInterval(timerInterval);timerInterval=null});
+ toolPanel.querySelector('[data-timer-reset]').addEventListener('click',resetTimer);
+ const wheelField=toolPanel.querySelector('[data-wheel-names]'),groupField=toolPanel.querySelector('[data-group-names]'),groupCount=toolPanel.querySelector('[data-group-count]');
+ const groupResults=toolPanel.querySelector('[data-group-results]'),groupStatus=toolPanel.querySelector('[data-group-status]');
+ const keyNames='vertretung-gruppen:'+location.pathname;
+ try{wheelField.value=localStorage.getItem('vertretung-rad:'+location.pathname)||localStorage.getItem(keyNames)||''}catch(e){}
+ const wheelNames=()=>wheelField.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const wheel=toolPanel.querySelector('[data-wheel-canvas]'),ctx=wheel.getContext('2d');
+ let angle=0,busy=false;
+ const palette=['#ffd85c','#2875b9','#73b96b','#f0b957','#7c62a3','#e66b6b','#55a8a2','#183c74'];
+ const drawWheel=()=>{
+  const names=wheelNames();ctx.clearRect(0,0,600,600);
+  if(!names.length){ctx.beginPath();ctx.arc(300,300,288,0,Math.PI*2);ctx.fillStyle='#eef4f7';ctx.fill();ctx.fillStyle='#183c74';ctx.font='800 24px Trebuchet MS';ctx.textAlign='center';ctx.fillText('Namen eintragen',300,310);return}
+  const arc=Math.PI*2/names.length;
+  names.forEach((name,i)=>{const start=-Math.PI/2+i*arc;ctx.beginPath();ctx.moveTo(300,300);ctx.arc(300,300,288,start,start+arc);ctx.closePath();ctx.fillStyle=palette[i%palette.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.save();ctx.translate(300,300);ctx.rotate(start+arc/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle=palette[i%palette.length]==='#183c74'?'#fff':'#17345e';ctx.font='800 '+Math.max(18,Math.min(30,300/names.length))+'px Trebuchet MS';ctx.fillText(name.slice(0,20),260,0);ctx.restore()});
+  ctx.beginPath();ctx.arc(300,300,38,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#183c74';ctx.lineWidth=5;ctx.stroke();
+ };
+ wheelField.addEventListener('input',()=>{groupField.value=wheelField.value;try{localStorage.setItem('vertretung-rad:'+location.pathname,wheelField.value)}catch(e){}drawWheel()});
+ groupField.addEventListener('input',()=>{wheelField.value=groupField.value;try{localStorage.setItem('vertretung-rad:'+location.pathname,wheelField.value);localStorage.setItem(keyNames,wheelField.value)}catch(e){}});
+ drawWheel();
+ const audioCtx=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;window._lessonAudio??=new C();if(window._lessonAudio.state==='suspended')window._lessonAudio.resume().catch(()=>{});return window._lessonAudio};
+ const playTone=kind=>{const audio=audioCtx();if(!audio)return;const notes=kind==='spin'?[660,880,990]:kind==='winner'?[523,659,784,1047]:[784,659];notes.forEach((hz,i)=>{const osc=audio.createOscillator(),gain=audio.createGain();osc.type='square';osc.frequency.value=hz;gain.gain.setValueAtTime(.055,audio.currentTime+i*.09);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+i*.09+.12);osc.connect(gain);gain.connect(audio.destination);osc.start(audio.currentTime+i*.09);osc.stop(audio.currentTime+i*.09+.13)})};
+ toolPanel.querySelector('[data-wheel-spin]').addEventListener('click',()=>{const names=wheelNames();if(busy||!names.length){if(!names.length)toolPanel.querySelector('[data-wheel-result]').textContent='Trage zuerst Namen ein.';return}busy=true;playTone('spin');const picked=Math.floor(Math.random()*names.length),arc=Math.PI*2/names.length;const target=((-(picked+.5)*arc)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);angle+=Math.PI*2*6+((target-angle%(Math.PI*2)+Math.PI*2)%(Math.PI*2));wheel.style.transition='transform 4.2s cubic-bezier(.12,.72,.15,1)';wheel.style.transform='rotate('+angle+'rad)';setTimeout(()=>{toolPanel.querySelector('[data-wheel-result]').textContent='Ausgewählt: '+names[picked];busy=false;playTone('winner')},4300)});
+ toolPanel.querySelector('[data-save-group-names]').addEventListener('click',()=>{try{localStorage.setItem(keyNames,groupField.value);localStorage.setItem('vertretung-rad:'+location.pathname,groupField.value);groupStatus.textContent='Namenliste gespeichert.'}catch(e){groupStatus.textContent='Speichern nicht verfügbar.'}});
+ toolPanel.querySelector('[data-groups-generate]').addEventListener('click',()=>{if(!groupCount.reportValidity())return;const names=groupField.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(names.length<2){groupStatus.textContent='Trage mindestens zwei Namen ein.';return}try{localStorage.setItem(keyNames,groupField.value);localStorage.setItem('vertretung-rad:'+location.pathname,groupField.value)}catch(e){}const count=Math.min(groupCount.valueAsNumber,names.length);groupCount.value=count;for(let i=names.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}const cards=Array.from({length:count},(_,i)=>{const article=document.createElement('article'),h=document.createElement('h3');h.textContent='Gruppe '+(i+1);article.append(h);return article});names.forEach((name,i)=>{const member=document.createElement('div');member.textContent=name;cards[i%count].append(member)});groupResults.replaceChildren(...cards);groupStatus.textContent=names.length+' Personen wurden auf '+count+' Gruppen verteilt.'});
+ const noteArea=toolPanel.querySelector('[data-slide-notes]');
+ noteArea.addEventListener('input',()=>{try{localStorage.setItem(noteArea.dataset.key,noteArea.value);toolPanel.querySelector('[data-note-status]').textContent='Notizen gespeichert.'}catch(e){toolPanel.querySelector('[data-note-status]').textContent='Speichern nicht verfügbar.'}});
+ toolPanel.querySelector('[data-clear-notes]').addEventListener('click',()=>{noteArea.value='';try{localStorage.removeItem(noteArea.dataset.key);toolPanel.querySelector('[data-note-status]').textContent='Notizen gelöscht.'}catch(e){}});
+ show(0);
+})();
+</script>
+</body>
+</html>
